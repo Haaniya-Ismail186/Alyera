@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alyera | Luxury Pret</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="close-btn" onclick="toggleMenu(false)">
+            <i class="ph ph-x"></i>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html" onclick="toggleMenu(false)">HOME</a></li>
+            <li><a href="about.html" onclick="toggleMenu(false)">ABOUT US</a></li>
+            <li><a href="traditional.html" onclick="toggleMenu(false)">TRADITIONAL</a></li>
+            <li><a href="everyday.html" onclick="toggleMenu(false)">EVERYDAY</a></li>
+            <li><a href="cord sets.html" onclick="toggleMenu(false)">CORD SETS</a></li>
+            <li><a href="kaftan.html" onclick="toggleMenu(false)">KAFTAN</a></li>
+            <li><a href="maxisl.html" onclick="toggleMenu(false)">MAXIS</a></li>
+            <li><a href="new arrival.html" onclick="toggleMenu(false)">NEW ARRIVAL</a></li>
+            <li><a href="contact.html" onclick="toggleMenu(false)">CONTACT US</a></li>
+        </ul>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-container top-row">
+            <div class="nav-left">
+                <button class="menu-trigger" id="menuBtn" onclick="toggleMenu(true)">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+
+            <div class="nav-center">
+                <h1 class="logo-text">𝒜𝐿𝒴𝐸𝑅𝒜</h1>
+            </div>
+
+            <div class="nav-right">
+                <a href="#" class="nav-icon"><i class="ph ph-magnifying-glass"></i></a>
+                <a href="#" class="nav-icon"><i class="ph ph-user"></i></a>
+                <a href="#" class="nav-icon"><i class="ph ph-shopping-bag"></i></a>
+            </div>
+        </div>
+
+        <nav class="nav-container bottom-row">
+            <ul class="desktop-menu">
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="about.html">ABOUT US</a></li>
+                <li><a href="traditional.html">TRADITIONAL</a></li>
+                <li><a href="everyday.html">EVERYDAY</a></li>
+                 <li><a href="cord sets.html">CORD SETS</a></li>
+                <li><a href="kaftan .html">KAFTAN</a></li>
+                <li><a href="maxis.html">MAXIS</a></li>
+                <li><a href="new arrival.html">NEW ARRIVAL</a></li>
+                <li><a href="contact.html">CONTACT US</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- <main style="margin-top: 150px;">
+        </main> -->
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-subtitle">NEW ARRIVALS 2026</span>
+        <h2 class="hero-title">ELEGANCE IN EVERY STITCH</h2>
+        <p class="hero-description">Discover our latest Luxury Pret and Bridal collection designed for the modern woman.</p>
+        <div class="hero-btns">
+            <a href="#shop" class="btn btn-primary">SHOP NOW</a>
+            <a href="#collection" class="btn btn-secondary">VIEW COLLECTION</a>
+        </div>
+    </div>
+</section>
+
+<section class="category-section">
+    <h2 class="section-title">SHOP BY CATEGORY</h2>
+    
+    <div class="category-grid">
+        <div class="category-card">
+            <img src="https://i.pinimg.com/736x/9b/2e/f0/9b2ef0ff8e975f30f059d72c77453123.jpg" alt="traditional">
+            <div class="category-overlay">
+                <a href="#" class="category-btn">TRADITIONAL</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="https://i.pinimg.com/736x/6e/58/16/6e581606123e140a30db2c1fb769eb4b.jpg" alt="everyday">
+            <div class="category-overlay">
+                <a href="#" class="category-btn">EVERYDAY</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="https://i.pinimg.com/736x/31/b7/cf/31b7cfe5cb7c04753ea9f38f1ed82b31.jpg" alt="CORD SETS">
+            <div class="category-overlay">
+                <a href="#" class="category-btn">CORD SETS</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="https://i1-e.pinimg.com/736x/a9/9a/9d/a99a9d079901196cc21f08d247eae188.jpg" alt="KAFTAN">
+            <div class="category-overlay">
+                <a href="#" class="category-btn">KAFTAN</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="https://i1-e.pinimg.com/736x/d5/c1/23/d5c1238604e0d26b72f8eb58bff765b5.jpg" alt="MAXIS">
+            <div class="category-overlay">
+                <a href="#" class="category-btn">MAXIS</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="https://i.pinimg.com/736x/01/0d/d2/010dd27fa84745b02395b6a6ac51f0ba.jpg" alt="NEW ARRIVAL">
+            <div class="category-overlay">
+                <a href="#" class="category-btn">NEW ARRIVAL</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column brand-col">
+            <h2 class="footer-logo">𝒜𝐿𝒴𝐸𝑅𝒜</h2>
+            <p>Redefining luxury with timeless elegance and modern craftsmanship.</p>
+            <div class="social-links">
+                <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                <a href="#"><i class="ph ph-pinterest-logo"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>SHOP</h3>
+            <ul>
+                <li><a href="#">Traditional</a></li>
+                <li><a href="#">EveryDay</a></li>
+                <li><a href="#">Cords Sets</a></li>
+                <li><a href="#">New Arrival</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>SUPPORT</h3>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Returns & Exchanges</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column newsletter">
+            <h3>STAY UPDATED</h3>
+            <p>Subscribe to get special offers and first look at new collections.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address">
+                <button type="submit">JOIN</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 ΛLYERΛ LUXURY. ALL RIGHTS RESERVED.</p>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

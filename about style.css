@@ -1,0 +1,590 @@
+/* --- Body Code Change (According to Image) --- */
+
+body { 
+    font-family: 'Montserrat', sans-serif; 
+    background-color: var(--white); 
+    color: var(--dark-brown);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* About Section Layout */
+.about-details {
+    padding: 80px 5%;
+    background-color: var(--white);
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-row {
+    display: flex;
+    align-items: flex-start; /* Text upar se start ho */
+    gap: 60px;
+    margin-bottom: 80px;
+    flex-direction: row; /* Image Left, Text Right */
+}
+
+.about-image {
+    flex: 1;
+    height: auto;
+    max-height: 500px;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-text {
+    flex: 1.5; /* Text ko thoda zyada space diya hai jaisa pic mein hai */
+    text-align: left;
+}
+
+.about-text .subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--dark-brown);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.about-text h2 {
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    color: #333;
+}
+
+.about-text p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.8;
+    max-width: 90%;
+}
+
+/* --- Baki Code (No Changes) --- */
+:root {
+    --white: #FFFFFF;
+    --beige: #F9F6F2;
+    --dark-brown: #3E2723;
+    --gold: #B88E2F;
+    --nav-height-desktop: 90px;
+    --nav-height-mobile: 70px;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    text-decoration: none; 
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar { 
+    width: 100%; 
+    border-bottom: 1px solid var(--beige); 
+    position: fixed; 
+    top: 0; 
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000; 
+    transition: all 0.3s ease;
+}
+
+.nav-container { 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    padding: 0 5%; 
+}
+
+.top-row { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    height: var(--nav-height-desktop); 
+}
+
+.nav-left, .nav-right { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+}
+
+.nav-center { 
+    flex: 2; 
+    display: flex; 
+    justify-content: center;
+    text-align: center;
+    margin-left: -5px;
+}
+
+.nav-right { 
+    justify-content: flex-end; 
+    gap: 20px; 
+}
+
+.logo-text { 
+    font-size: 2.2rem; 
+    letter-spacing: 10px; 
+    font-weight: 300; 
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--dark-brown);
+    transition: 0.3s ease;
+}
+
+.logo-text:hover {
+    color: var(--gold);
+}
+
+.nav-icon { 
+    color: var(--dark-brown); 
+    font-size: 1.4rem; 
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.nav-icon:hover { 
+    color: var(--gold); 
+    transform: translateY(-2px);
+}
+
+.bottom-row { 
+    padding-bottom: 20px; 
+    display: flex; 
+    justify-content: center; 
+}
+
+.desktop-menu { 
+    display: flex; 
+    gap: 40px; 
+}
+
+.desktop-menu a { 
+    font-size: 12px; 
+    font-weight: 500; 
+    color: var(--dark-brown); 
+    letter-spacing: 2px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.desktop-menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 1px;
+    left: 0;
+    bottom: -5px;
+    background: var(--gold);
+    transition: 0.3s ease;
+}
+
+.desktop-menu a:hover::after {
+    width: 100%;
+}
+
+.desktop-menu a:hover { 
+    color: var(--gold); 
+}
+
+.mobile-sidebar { 
+    position: fixed; 
+    top: 0; 
+    left: -100%; 
+    width: 300px; 
+    height: 100vh; 
+    background: var(--beige); 
+    z-index: 2000; 
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+    padding: 80px 40px; 
+    box-shadow: 10px 0 30px rgba(0,0,0,0.05);
+    overflow-y: auto;
+}
+
+.mobile-sidebar.active {
+    left: 0;
+}
+
+.close-btn { 
+    position: absolute; 
+    top: 25px; 
+    right: 25px; 
+    font-size: 2rem; 
+    cursor: pointer;
+    color: var(--dark-brown);
+    transition: 0.3s ease;
+}
+
+.close-btn:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+.mobile-links li { 
+    margin-bottom: 25px; 
+    border-bottom: 1px solid rgba(62, 39, 35, 0.05); 
+    padding-bottom: 10px; 
+}
+
+.mobile-links a { 
+    font-size: 14px; 
+    color: var(--dark-brown); 
+    letter-spacing: 2px;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.mobile-links a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.menu-trigger { 
+    display: none !important; 
+    background: none; 
+    border: none; 
+    font-size: 1.8rem; 
+    cursor: pointer; 
+    color: var(--dark-brown);
+    transition: 0.3s ease;
+}
+
+.menu-trigger:hover {
+    color: var(--gold);
+}
+
+@media (max-width: 1024px) {
+    .menu-trigger { display: flex !important; }
+    .bottom-row { display: none !important; }
+    .desktop-only { display: none !important; }
+    .top-row { height: var(--nav-height-mobile); }
+    .logo-text { font-size: 1.5rem; letter-spacing: 6px; }
+    .about-row { flex-direction: column; text-align: center; gap: 30px; }
+    .about-text p { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .nav-container { padding: 0 15px; }
+    .logo-text { font-size: 1.2rem; letter-spacing: 3px; }
+    .nav-right { gap: 12px; }
+    .nav-icon { font-size: 1.2rem; }
+    .menu-trigger { font-size: 1.6rem; }
+    .mobile-sidebar { width: 85%; }
+}
+
+
+.about-hero {
+    width: 100%;
+    height: 80vh; /* Screen ka 80% hissa */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 90px; /* Navbar ke liye space */
+    position: relative;
+    overflow: hidden;
+    
+    /* Background Image setup */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://i.pinimg.com/736x/b3/6a/34/b36a345197f3703b08cf1c4735d7083f.jpg') no-repeat center center;
+    background-size: cover !important;
+    
+    /* Backup color agar image na chale */
+    background-color: #3E2723; 
+}
+
+.hero-content { 
+    animation: fadeUp 1s ease; 
+    z-index: 2;
+}
+
+.hero-subtitle { 
+    display: block; 
+    font-size: 14px; 
+    letter-spacing: 4px; 
+    color: #FFFFFF; 
+    margin-bottom: 15px; 
+    font-weight: 400; 
+}
+
+.hero-title { 
+    font-size: clamp(2.5rem, 6vw, 4.5rem); 
+    color: #FFFFFF; 
+    font-weight: 300; 
+    letter-spacing: 12px; 
+    text-transform: uppercase; 
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .about-hero { 
+        height: 60vh; 
+        margin-top: 70px; 
+    }
+    .hero-title { 
+        letter-spacing: 6px; 
+    }
+}
+
+
+/* @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+} */
+
+.category-section { padding: 60px 5%; background-color: var(--white); text-align: center; }
+.section-title { font-size: 1.5rem; letter-spacing: 4px; font-weight: 500; margin-bottom: 40px; text-transform: uppercase; color: var(--dark-brown); }
+.category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1400px; margin: 0 auto; }
+.category-card { position: relative; height: 550px; overflow: hidden; background-color: #f4f4f4; }
+.category-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.category-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.25); display: flex; align-items: center; justify-content: center; }
+.category-btn { padding: 12px 28px; border: 1px solid var(--white); color: var(--white); text-transform: uppercase; font-size: 12px; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; background: transparent; }
+.category-btn:hover { background-color: var(--white); color: var(--dark-brown); }
+.category-card:hover img { transform: scale(1.08); }
+
+@media (max-width: 1024px) { .category-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .category-grid { grid-template-columns: 1fr; gap: 20px; } .category-card { height: 450px; } }
+
+.footer { background-color: var(--beige); color: var(--dark-brown); padding: 80px 5% 30px; margin-top: 50px; }
+.footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 40px; }
+.footer-column h3 { font-size: 14px; letter-spacing: 2px; margin-bottom: 25px; font-weight: 500; }
+.footer-column ul li { margin-bottom: 12px; }
+.footer-column ul li a { color: var(--dark-brown); font-size: 13px; transition: color 0.3s; opacity: 0.8; }
+.footer-column ul li a:hover { color: var(--gold); opacity: 1; }
+.footer-logo { font-size: 1.8rem; letter-spacing: 5px; margin-bottom: 20px; font-weight: 300; }
+.brand-col p { font-size: 13px; max-width: 250px; margin-bottom: 20px; opacity: 0.7; }
+.social-links { display: flex; gap: 20px; }
+.social-links a { font-size: 1.5rem; color: var(--dark-brown); transition: transform 0.3s; }
+.social-links a:hover { transform: translateY(-3px); color: var(--gold); }
+.newsletter-form { display: flex; border-bottom: 1px solid var(--dark-brown); padding-bottom: 5px; }
+.newsletter-form input { background: transparent; border: none; outline: none; flex: 1; font-family: inherit; font-size: 13px; color: var(--dark-brown); }
+.newsletter-form button { background: transparent; border: none; font-weight: 500; letter-spacing: 1px; cursor: pointer; color: var(--dark-brown); }
+.footer-bottom { max-width: 1400px; margin: 60px auto 0; padding-top: 25px; border-top: 1px solid rgba(0, 0, 0, 0.05); text-align: center; }
+.footer-bottom p { font-size: 11px; letter-spacing: 1px; opacity: 0.5; }
+
+@media (max-width: 1024px) { .footer-container { grid-template-columns: repeat(2, 1fr); gap: 50px; } }
+@media (max-width: 600px) { .footer-container { grid-template-columns: 1fr; text-align: center; } .brand-col p, .newsletter-form { margin-left: auto; margin-right: auto; } .social-links { justify-content: center; } }
+
+
+
+
+
+/* --- About Details Section --- */
+.about-details {
+    padding: 100px 5%;
+    background-color: #ffffff; /* Clean white background */
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Flexbox Layout */
+.about-row {
+    display: flex;
+    align-items: center; /* Image aur text ko barabar center mein rakhta hai */
+    gap: 80px;           /* Image aur text ke darmiyan ka fasla */
+}
+
+/* --- Updated Image Container Styling --- */
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* Image ko horizontally center rakhta hai */
+    align-items: center;     /* Image ko vertically center rakhta hai */
+    overflow: hidden;        /* Zoom effect ke waqt image bahar na nikle */
+    max-height: 700px;       /* Container ki max height */
+}
+
+.about-image img {
+    /* Fixed pixels (550px) hata kar 100% kar diya gaya hai */
+    width: 100%; 
+    height: 100%; 
+    
+    /* 'cover' ki jagah 'contain' bhi use kar sakte hain agar image bilkul bhi cut na ho */
+    /* Lekin luxury look ke liye 'cover' behtar hai agar height fix ho */
+    object-fit: cover; 
+    
+    transition: transform 0.6s ease;
+    display: block;
+}
+
+/* Image hover effect for premium feel */
+.about-image:hover img {
+    transform: scale(1.05); /* Thoda zyada zoom effect behtar lagta hai */
+}
+
+/* Mobile ke liye adjustment */
+@media (max-width: 768px) {
+    .about-image {
+        height: 400px; /* Mobile par height thodi kam taake screen par fit aaye */
+    }
+}
+
+/* Text Content Styling */
+.about-text {
+    flex: 1;
+}
+
+.about-text .subtitle {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #B88E2F;      /* Gold accent color */
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    color: #3E2723;      /* Dark brown color */
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.8;    /* Reading asani ke liye line gap */
+    color: #555555;      /* Sophisticated grey for long text */
+    margin-bottom: 20px;
+    text-align: justify; /* Text ko dono sides se barabar karne ke liye */
+}
+
+/* --- Responsive (Mobile Friendly) --- */
+@media (max-width: 1024px) {
+    .about-row {
+        flex-direction: column; /* Tablet/Mobile par image upar, text niche */
+        gap: 40px;
+        text-align: center;
+    }
+
+    .about-image {
+        width: 100%;
+        height: 450px;
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+    }
+
+    .about-text p {
+        text-align: center; /* Mobile par center text zyada behtar lagta hai */
+    }
+}
+
+@media (max-width: 480px) {
+    .about-image {
+        height: 350px;
+    }
+}
+
+
+
+
+/* --- Craftsmanship Section (Reverse Row) --- */
+
+.about-row.reverse {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    margin-top: 100px;
+    flex-direction: row; /* Text Left, Image Right */
+}
+
+/* Image Container */
+.about-row.reverse .about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-right: 150px;
+}
+
+.about-row.reverse .about-image img {
+    width: 100%;            /* Container ki poori width */
+    max-width: 550px;       /* Zyada bari na ho jaye */
+    height: 600px;          /* Luxury look ke liye height fix rakhi hai */
+    object-fit: cover;      /* Picture frame mein sahi fit hogi */
+    transition: transform 0.6s ease;
+}
+
+.about-row.reverse .about-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Text Container */
+.about-row.reverse .about-text {
+    flex: 1;
+    text-align: left; /* Text ko left align rakha hai */
+    margin-left: 220px;
+}
+
+.about-row.reverse .about-text .subtitle {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #B88E2F; /* Gold color */
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.about-row.reverse .about-text h2 {
+    font-size: 38px;
+    color: #3E2723; /* Dark Brown */
+    margin-bottom: 25px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.about-row.reverse .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 1024px) {
+    .about-row.reverse {
+        flex-direction: column-reverse; /* Mobile par image upar, text niche */
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .about-row.reverse .about-text {
+        text-align: center;
+    }
+
+    .about-row.reverse .about-image img {
+        width: 100%;
+        height: 400px;
+    }
+}
