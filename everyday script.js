@@ -1,4 +1,12 @@
 /**
+ * ALYERA - EVERYDAY PAGE MASTER SCRIPT (FIXED)
+ */
+
+// --- 1. GLOBAL ELEMENTS ---
+const productModal = document.getElementById('productModal');
+const authPopup = document.getElementById('authPopup');
+
+/**
  * Sidebar Toggle Function
  */
 function toggleMenu(isOpen) {
@@ -54,12 +62,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-/**
- * ALYERA - UNIFIED LOGIC CONTROL
- */
-const productModal = document.getElementById('productModal');
-const authPopup = document.getElementById('authPopup');
-
+// --- 2. PRODUCT MODAL LOGIC ---
 function openProduct(title, price, imgList, code, color, fabric, description) {
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalPrice').innerText = price;
@@ -128,22 +131,52 @@ function resetQty() {
     if (qtyInput) qtyInput.value = 1;
 }
 
-// --- NEW: MASTER CART LOGIC FOR EVERYDAY PAGE ---
+// --- 3. UPDATED: MASTER CART LOGIC ---
 function handleAddToCart() {
     const session = localStorage.getItem('userSession');
 
     if (session && session !== "null" && session !== "") {
-        // User login hai -> Sirf alert dikhao
-        alert("✨ Added to your Everyday Bag!");
+        // --- DATA COLLECTION (New Logic) ---
+        const title = document.getElementById('modalTitle').innerText;
+        const priceRaw = document.getElementById('modalPrice').innerText;
+        const img = document.getElementById('mainDetailImg').src;
+        const id = document.getElementById('designCode').innerText || title;
+        
+        // Quantity uthana
+        const qty = parseInt(document.getElementById('prodQty').value) || 1;
+
+        // Price cleaning (Rs. 2,999 -> 2999)
+        const price = parseFloat(priceRaw.replace(/[^\d.]/g, '')) || 0;
+
+        // Save to LocalStorage (Using 'cartItems' key)
+        let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity += qty;
+        } else {
+            cart.push({
+                id: id,
+                name: title,
+                price: price,
+                image: img,
+                quantity: qty,
+                size: document.querySelector('.size-options span.active')?.innerText || "M"
+            });
+        }
+
+        localStorage.setItem('cartItems', JSON.stringify(cart));
+        // --- END DATA COLLECTION ---
+
+        alert("✨ " + title + " added to your Alyera Bag!");
         
         if (authPopup) {
             authPopup.style.display = 'none';
             authPopup.classList.remove('show-popup');
         }
-        document.body.style.overflow = 'auto';
+        closeModal();
     } 
     else {
-        // Login nahi hai -> Card dikhao
         openAuth();
     }
 }

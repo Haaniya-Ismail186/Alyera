@@ -1,189 +1,44 @@
 /**
- * SAYA - TRADITIONAL PAGE MASTER SCRIPT
- * Sidebar, Search, Modal, and Anti-Card Logic
+ * ALYERA - TRADITIONAL PAGE MASTER SCRIPT (FINAL FIX)
  */
 
 // --- 1. GLOBAL ELEMENTS ---
 const productModal = document.getElementById('productModal');
 const authPopup = document.getElementById('authPopup');
 
-// --- 2. THE FIX: ADD TO CART FUNCTION (REPLACING openAuth) ---
+// --- 2. THE FIX: HANDLE ADD TO CART ---
 function handleAddToCart() {
-    // LocalStorage se session check karein
+    // Session check
     const session = localStorage.getItem('userSession');
     
-    console.log("Checking Session...", session);
+    // Agar user logged in hai (ya aapne login bypass kiya hua hai)
+    if (session && session !== "null") {
+        
+        // Modal se data nikaalna (Yeh sabse zaroori step hai)
+        const title = document.getElementById('modalTitle').innerText;
+        const priceRaw = document.getElementById('modalPrice').innerText;
+        const img = document.getElementById('mainDetailImg').src;
+        const id = document.getElementById('designCode').innerText || title;
 
-    if (session && session !== "null" && session !== "") {
-        // AGAR LOGIN HAI:
-        console.log("User is logged in. Bypassing Card.");
-        
-        // 1. Alert show karein
-        alert("✨ Added to your SAYA bag!");
-        
-        // 2. Card ko force-close karein (agar khula ho)
-        if (authPopup) {
-            authPopup.style.display = 'none';
-            authPopup.classList.remove('show-popup');
-        }
-        document.body.style.overflow = 'auto';
+        // Price se symbols hata kar number banana (e.g., "Rs. 5,000" -> 5000)
+        const price = parseFloat(priceRaw.replace(/[^\d.]/g, '')) || 0;
+
+        // DATA SAVE KARNA (Asli Function Call)
+        processSaveToCart(id, title, price, img);
+
+        // UI Clean up
+        if (authPopup) authPopup.style.display = 'none';
+        closeModal(); 
     } 
     else {
-        // AGAR LOGIN NAHI HAI:
-        console.log("User not found. Opening Login Card...");
+        // Agar login nahi hai toh login card dikhao
         openAuth(); 
     }
 }
 
-// --- 3. AUTH POPUP CONTROLS ---
-function openAuth() {
-    if (authPopup) {
-        authPopup.style.display = 'flex'; 
-        authPopup.classList.add('show-popup');
-        document.body.style.overflow = 'hidden';
-    }
-}
-
-function closeAuth() {
-    if (authPopup) {
-        authPopup.classList.remove('show-popup');
-        authPopup.style.display = 'none';
-        if (!productModal || productModal.style.display !== 'block') {
-            document.body.style.overflow = 'auto';
-        }
-    }
-}
-
-// --- 4. PRODUCT MODAL LOGIC ---
-function openProduct(title, price, imgList, code, color, fabric, description) {
-    document.getElementById('modalTitle').innerText = title;
-    document.getElementById('modalPrice').innerText = price;
-    document.getElementById('designCode').innerText = code;
-    document.getElementById('colorName').innerText = color;
-    document.getElementById('fabricType').innerText = fabric;
-    
-    const descP = document.getElementById('modalDescription');
-    if (descP) descP.innerText = description;
-
-    const mainImg = document.getElementById('mainDetailImg');
-    if (mainImg) mainImg.src = imgList[0];
-
-    const thumbGrid = document.getElementById('thumbGrid');
-    if (thumbGrid) {
-        thumbGrid.innerHTML = '';
-        imgList.forEach((src, i) => {
-            const img = document.createElement('img');
-            img.src = src;
-            if (i === 0) img.classList.add('active');
-            img.onclick = () => {
-                mainImg.src = src;
-                document.querySelectorAll('.thumb-strip img').forEach(t => t.classList.remove('active'));
-                img.classList.add('active');
-            };
-            thumbGrid.appendChild(img);
-        });
-    }
-
-    productModal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-    resetQty();
-    setupToggles();
-}
-
-function closeModal() {
-    if (productModal) productModal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
-
-// --- 5. SIDEBAR & SEARCH LOGIC ---
-function toggleMenu(isOpen) {
-    const sidebar = document.getElementById('mobileSidebar');
-    if (sidebar) {
-        sidebar.classList.toggle('active', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : 'auto';
-    }
-}
-
-function toggleSearch() {
-    const drawer = document.getElementById('searchDrawer');
-    if (drawer) {
-        drawer.classList.toggle('open');
-        document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : 'auto';
-    }
-}
-
-function executeSearch() {
-    const query = document.getElementById('drawerSearchInput').value.toLowerCase().trim();
-    const routes = {
-        "home": "index.html",
-        "traditional": "traditional.html",
-        "everyday": "everyday.html",
-        "coords": "cord sets.html",
-        "kaftan": "kaftan.html",
-        "maxi": "maxis.html",
-        "new": "new arrival.html"
-    };
-    if (routes[query]) window.location.href = routes[query];
-}
-
-// --- 6. UTILS (Quantity, Toggles, Clicks) ---
-function changeQty(val) {
-    const qtyInput = document.getElementById('prodQty');
-    if (!qtyInput) return;
-    let newQty = (parseInt(qtyInput.value) || 1) + val;
-    if (newQty >= 1) qtyInput.value = newQty;
-}
-
-function resetQty() {
-    const qtyInput = document.getElementById('prodQty');
-    if (qtyInput) qtyInput.value = 1;
-}
-
-function setupToggles() {
-    document.querySelectorAll('.spec-header').forEach(header => {
-        header.onclick = function() {
-            const item = this.parentElement;
-            item.classList.toggle('active');
-        };
-    });
-}
-
-window.onclick = function(e) {
-    if (e.target === productModal) closeModal();
-    if (e.target === authPopup) closeAuth();
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('drawerSearchInput');
-    if (searchInput) {
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') executeSearch();
-        });
-    }
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// --- GLOBAL ADD TO CART FUNCTION ---
-function addToCart(id, name, price, image) {
-    // 1. Pehle se maujood cart uthayein (Key: cartItems)
+// --- 3. CORE SAVING LOGIC (Using 'cartItems' key) ---
+function processSaveToCart(id, name, price, image) {
+    // 1. Storage se purana data uthayein
     let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
 
     // 2. Check karein kya item pehle se hai?
@@ -198,17 +53,94 @@ function addToCart(id, name, price, image) {
             price: price,
             image: image,
             quantity: 1,
-            size: "M", // Default values
-            color: "Brown"
+            size: "M", 
+            color: "Default"
         });
     }
 
-    // 3. Save to LocalStorage
+    // 3. Wapis Storage mein save karein
     localStorage.setItem('cartItems', JSON.stringify(cart));
 
-    // 4. Feedback Alert
+    // 4. Confirmation
     alert("✨ " + name + " added to your ALYERA cart!");
-    
-    // Navbar count update karne ke liye (agar function hai)
-    if(typeof updateCartCount === "function") updateCartCount(cart.length);
 }
+
+// --- 4. PRODUCT MODAL LOGIC ---
+function openProduct(title, price, imgList, code, color, fabric, description) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalPrice').innerText = price;
+    document.getElementById('designCode').innerText = code;
+    document.getElementById('colorName').innerText = color;
+    document.getElementById('fabricType').innerText = fabric;
+    
+    if (document.getElementById('modalDescription')) {
+        document.getElementById('modalDescription').innerText = description;
+    }
+
+    const mainImg = document.getElementById('mainDetailImg');
+    if (mainImg) mainImg.src = imgList[0];
+
+    const thumbGrid = document.getElementById('thumbGrid');
+    if (thumbGrid) {
+        thumbGrid.innerHTML = '';
+        imgList.forEach((src, i) => {
+            const img = document.createElement('img');
+            img.src = src;
+            if (i === 0) img.classList.add('active');
+            img.onclick = () => {
+                mainImg.src = src;
+                document.querySelectorAll('#thumbGrid img').forEach(t => t.classList.remove('active'));
+                img.classList.add('active');
+            };
+            thumbGrid.appendChild(img);
+        });
+    }
+
+    productModal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    if (productModal) productModal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// --- 5. SIDEBAR & SEARCH ---
+function toggleMenu(isOpen) {
+    const sidebar = document.getElementById('mobileSidebar');
+    if (sidebar) sidebar.classList.toggle('active', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+}
+
+function toggleSearch() {
+    const drawer = document.getElementById('searchDrawer');
+    if (drawer) drawer.classList.toggle('open');
+}
+
+// --- 6. AUTH POPUP ---
+function openAuth() {
+    if (authPopup) {
+        authPopup.style.display = 'flex';
+        authPopup.classList.add('show-popup');
+    }
+}
+
+function closeAuth() {
+    if (authPopup) {
+        authPopup.style.display = 'none';
+        authPopup.classList.remove('show-popup');
+    }
+}
+
+// --- 7. UTILS ---
+function changeQty(val) {
+    const qtyInput = document.getElementById('prodQty');
+    if (!qtyInput) return;
+    let newQty = (parseInt(qtyInput.value) || 1) + val;
+    if (newQty >= 1) qtyInput.value = newQty;
+}
+
+window.onclick = function(e) {
+    if (e.target === productModal) closeModal();
+    if (e.target === authPopup) closeAuth();
+};

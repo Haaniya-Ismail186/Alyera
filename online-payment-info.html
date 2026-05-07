@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment | ALYERA</title>
+    <link rel="stylesheet" href="checkout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .payment-info-wrapper { max-width: 600px; margin: 0 auto; padding: 20px; }
+        
+        .bank-card {
+            background: linear-gradient(135deg, #5d4037 0%, #2d2421 100%);
+            color: white !important; padding: 30px; border-radius: 24px;
+            position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .bank-card h3 { color: #fdfaf5 !important; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        
+        .bank-card::after {
+            content: 'ALYERA'; position: absolute; bottom: -15px; right: -10px;
+            font-size: 70px; font-weight: 900; opacity: 0.05;
+        }
+
+        .copy-chip {
+            background: rgba(255, 255, 255, 0.1); padding: 14px 18px;
+            border-radius: 15px; display: flex; justify-content: space-between;
+            align-items: center; margin-top: 10px; border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s; cursor: pointer;
+        }
+        .copy-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .wallet-card { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+
+        .wallet-box {
+            border: 2px solid #eee; border-radius: 20px; padding: 20px;
+            text-align: center; transition: 0.3s; background: white;
+        }
+
+        .upload-container {
+            border: 2px dashed #d1b8a5; background: #fffcfb;
+            padding: 40px; border-radius: 25px; text-align: center;
+            cursor: pointer; transition: 0.4s; margin-top: 15px;
+        }
+
+        .upload-container i { font-size: 48px; color: #5d4037; margin-bottom: 10px; }
+        
+        #fileNameDisplay {
+            margin-top: 15px; padding: 10px; background: #e8f5e9; 
+            border-radius: 10px; font-weight: 700; color: #2e7d32; display: none;
+        }
+
+        .place-order-btn {
+            width: 100%; padding: 18px; border-radius: 15px; background: #5d4037;
+            color: white; border: none; font-weight: 700; cursor: pointer; margin-top: 25px;
+            font-size: 16px; transition: 0.3s;
+        }
+        .place-order-btn:disabled { background: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="checkout-wrapper">
+    <div class="payment-info-wrapper">
+        
+        <header class="checkout-header" style="text-align: center; border: none; margin-bottom: 30px;">
+            <a href="checkout.html" class="back-link" style="justify-content: center; color: #5d4037; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                <i class="ph ph-arrow-left"></i> Return to Details
+            </a>
+            <h1 style="margin-top: 15px; font-weight: 800; color: #2d2421;">Payment Verification</h1>
+            <p style="color: #888; font-size: 14px;">Send payment and upload the receipt below.</p>
+        </header>
+
+        <div class="card bank-card">
+            <h3><i class="ph ph-bank"></i> Bank Transfer</h3>
+            <div style="margin-bottom: 20px;">
+                <span style="font-size: 11px; text-transform: uppercase; opacity: 0.7; letter-spacing: 1px;">Account Title</span>
+                <p style="font-size: 18px; font-weight: 700;">ALYERA BOUTIQUE OFFICIAL</p>
+            </div>
+            <div class="copy-chip" onclick="copyText('PK70 MEZN 0012 3456 7890 123')">
+                <span style="font-weight: 600; font-family: monospace;">PK70 MEZN 0012 3456 7890 123</span>
+                <i class="ph ph-copy"></i>
+            </div>
+        </div>
+
+        <div class="wallet-card">
+            <div class="wallet-box">
+                <img src="https://www.jazzcash.com.pk/jazzcash-logos-external/JC-Eng-Black.png" style="height:25px; margin-bottom: 10px;" alt="JazzCash">
+                <p style="font-weight: 800; color: #2d2421;">0314 2089730</p>
+            </div>
+            <div class="wallet-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-dPX9Y2ij5UziCuRmY8dSCTr6lLFV6akZRg&s" style="height:25px; margin-bottom: 10px;" alt="Easypaisa">
+                <p style="font-weight: 800; color: #2d2421;">0314 2089730</p>
+            </div>
+        </div>
+
+<form action="https://forminit.com/f/m6i5yf9lhxu" method="POST" enctype="multipart/form-data" id="paymentForm">
+    <div class="card" style="margin-top: 25px; background: white; padding: 25px; border-radius: 24px; border: 1px solid #eee; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+        <h3 style="color: #2d2421; font-size: 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+            <i class="ph ph-camera"></i> Step 2: Upload Screenshot
+        </h3>
+        
+        <div class="upload-container" id="dropArea" style="border: 2px dashed #5d4037; padding: 40px; text-align: center; border-radius: 20px; cursor: pointer; background: #fffcfb; transition: 0.3s;">
+            <i class="ph ph-cloud-arrow-up" style="font-size: 48px; color: #5d4037;"></i>
+            <p style="font-weight: 700; color: #5d4037; margin-top: 15px; margin-bottom: 5px;">Tap to select Screenshot</p>
+            <p style="font-size: 12px; color: #999;">PNG, JPG or JPEG accepted</p>
+            
+            <div id="fileNameDisplay" style="margin-top: 15px; padding: 12px; background: #e8f5e9; border-radius: 12px; font-weight: 700; color: #2e7d32; display: none; font-size: 13px;"></div>
+            
+            <input type="file" name="fi-file-screenshot" id="receipt" hidden accept="image/*" required>
+        </div>
+
+        <input type="hidden" name="fi-text-total-amount" id="formTotal">
+
+        <button type="submit" class="place-order-btn" id="submitBtn" style="width: 100%; padding: 18px; background: #5d4037; color: white; border: none; border-radius: 15px; font-weight: 800; margin-top: 25px; cursor: pointer; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 15px rgba(93, 64, 55, 0.3);">
+            Submit Payment Proof
+        </button>
+        
+        <p style="text-align: center; font-size: 12px; color: #999; margin-top: 20px; line-height: 1.5;">
+            <i class="ph ph-shield-check" style="vertical-align: middle;"></i> 
+            Your transaction is secure. Verification takes up to 24 hours.
+        </p>
+    </div>
+</form>
+
+<script>
+    // 1. File Upload Interaction
+    const dropArea = document.getElementById('dropArea');
+    const fileInput = document.getElementById('receipt');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+    dropArea.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            fileNameDisplay.style.display = 'block';
+            fileNameDisplay.innerHTML = `<i class="ph ph-check-circle"></i> ${this.files[0].name} selected`;
+            dropArea.style.borderColor = "#2e7d32";
+            dropArea.style.background = "#f1f8f1";
+        }
+    });
+
+    // 2. Form Submission Logic
+    const paymentForm = document.getElementById('paymentForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    paymentForm.addEventListener('submit', function(e) {
+        // Calculate total amount from localstorage
+        const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        let total = 0;
+        cart.forEach(item => {
+            total += (Number(item.price) * Number(item.quantity));
+        });
+        
+        // Fill the hidden input
+        document.getElementById('formTotal').value = "PKR " + total.toLocaleString();
+
+        // UI Feedback
+        submitBtn.innerHTML = '<i class="ph ph-circle-notch animate-spin"></i> Processing Submission...';
+        submitBtn.style.opacity = "0.7";
+        submitBtn.disabled = true;
+
+        // Clear cart after slight delay so user doesn't see it empty before redirect
+        setTimeout(() => {
+            localStorage.removeItem('cartItems');
+        }, 1500);
+    });
+</script>
+
+</body>
+</html>

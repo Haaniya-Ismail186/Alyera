@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ALYERA</title>
+    <link rel="stylesheet" href="checkout.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div class="checkout-wrapper">
+    <div class="checkout-header">
+        <a href="cart.html" class="back-link"><i class="ph ph-arrow-left"></i> Back to Bag</a>
+        <h1>Checkout</h1>
+    </div>
+
+    <form id="checkoutForm" action="https://forminit.com/f/m6i5yf9lhxu" method="POST" class="checkout-container">
+        
+        <div class="billing-section">
+            <div class="card">
+                <h3><i class="ph ph-truck"></i> Shipping Information</h3>
+                <div class="input-group">
+                    <input type="text" name="fi-sender-fullName" id="fullName" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="fi-sender-email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" name="fi-text-phone" id="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" name="fi-text-address" id="address" placeholder="Complete Address" required>
+                </div>
+                <div class="input-row">
+                    <input type="text" name="fi-text-city" id="city" placeholder="City" required>
+                    <input type="text" name="fi-text-zip" id="zip" placeholder="ZIP Code">
+                </div>
+            </div>
+
+            <div class="card payment-methods" style="margin-top: 20px;">
+                <h3 style="color: #2d2421; font-size: 18px; margin-bottom: 15px;">
+                    <i class="ph ph-credit-card"></i> Select Payment Method
+                </h3>
+                
+                <div class="payment-grid" style="display: grid; gap: 15px;">
+                    <label class="pay-option" style="cursor: pointer; display: block;">
+                        <input type="radio" name="fi-text-payment-method" value="Cash on Delivery" checked>
+                        <div class="pay-box">
+                            <div class="icon-circle">
+                                <i class="ph ph-hand-coins"></i>
+                            </div>
+                            <div class="pay-info">
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay when items arrive</small>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="pay-option" style="cursor: pointer; display: block;" onclick="window.location.href='online-payment-info.html'">
+                        <input type="radio" name="fi-text-payment-method" value="Online Payment">
+                        <div class="pay-box" style="border: 1px solid #eee; padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 15px;">
+                            <div class="icon-circle" style="background: #fdfaf5; padding: 10px; border-radius: 50%;">
+                                <i class="ph ph-bank" style="font-size: 24px; color: #5d4037;"></i>
+                            </div>
+                            <div class="pay-info">
+                                <strong style="display: block;">Online Payment</strong>
+                                <small style="color: #888;">Card, JazzCash, EasyPaisa</small>
+                            </div>
+                            <i class="ph ph-arrow-square-out" style="margin-left: auto; color: #999;"></i>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <div class="card sticky-summary">
+                <h3>Order Summary</h3>
+                <div id="checkoutItems" class="mini-cart-list"></div>
+                
+                <div class="summary-details">
+                    <div class="row"><span>Subtotal</span> <span id="subtotal">Rs. 0</span></div>
+                    <div class="row"><span>Shipping</span> <span class="free">Free</span></div>
+                    <hr>
+                    <div class="row total"><span>Total</span> <span id="grandTotal">Rs. 0</span></div>
+                </div>
+
+                <input type="hidden" name="fi-text-total-bill" id="checkoutTotal">
+
+                <button type="submit" id="placeOrderBtn" class="place-order-btn">
+                    Complete Order (COD)
+                </button>
+                
+                <p class="secure-note"><i class="ph ph-shield-check"></i> Secure SSL Encrypted Checkout</p>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script src="checkout.js"></script>
+</body>
+</html>

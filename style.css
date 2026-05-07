@@ -755,3 +755,15 @@ body {
         font-size: 13px;
     }
 }
+
+
+
+
+
+
+
+.logo-container {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+}

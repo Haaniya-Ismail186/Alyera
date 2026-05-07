@@ -1,4 +1,12 @@
 /**
+ * ALYERA - KAFTAN PAGE MASTER SCRIPT (FIXED)
+ */
+
+// --- 1. GLOBAL ELEMENTS ---
+const productModal = document.getElementById('productModal');
+const authPopup = document.getElementById('authPopup');
+
+/**
  * Sidebar Toggle Function
  */
 function toggleMenu(isOpen) {
@@ -54,12 +62,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-/**
- * ALYERA - UNIFIED LOGIC CONTROL
- */
-const productModal = document.getElementById('productModal');
-const authPopup = document.getElementById('authPopup');
-
+// --- 2. PRODUCT MODAL LOGIC ---
 function openProduct(title, price, imgList, code, color, fabric, description) {
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalPrice').innerText = price;
@@ -128,28 +131,58 @@ function resetQty() {
     if (qtyInput) qtyInput.value = 1;
 }
 
-// --- 4. AUTH & ADD TO CART FIX ---
+// --- 3. UPDATED: AUTH & MASTER ADD TO CART ---
 function handleAddToCart() {
     const session = localStorage.getItem('userSession');
 
     if (session && session !== "null" && session !== "") {
-        // User login hai -> Bag mein add karke alert do
+        // --- ASLI SAVING LOGIC START ---
+        const title = document.getElementById('modalTitle').innerText;
+        const priceRaw = document.getElementById('modalPrice').innerText;
+        const img = document.getElementById('mainDetailImg').src;
+        const id = document.getElementById('designCode').innerText || title;
+        
+        // Quantity aur Size collect karein
+        const qty = parseInt(document.getElementById('prodQty').value) || 1;
+        const size = document.querySelector('.size-options span.active')?.innerText || "Standard";
+
+        // Price se numbers nikalna (e.g. Rs. 8,500 -> 8500)
+        const price = parseFloat(priceRaw.replace(/[^\d.]/g, '')) || 0;
+
+        // Storage mein save karein (Using 'cartItems' key to match all pages)
+        let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity += qty;
+        } else {
+            cart.push({
+                id: id,
+                name: title,
+                price: price,
+                image: img,
+                quantity: qty,
+                size: size
+            });
+        }
+
+        localStorage.setItem('cartItems', JSON.stringify(cart));
+        // --- ASLI SAVING LOGIC END ---
+
         alert("✨ Successfully added to your ALYERA bag!");
         
         if (authPopup) {
             authPopup.style.display = 'none';
             authPopup.classList.remove('show-popup');
         }
-        document.body.style.overflow = 'auto';
+        closeModal();
     } 
     else {
-        // User login nahi hai -> Login popup kholo
         openAuth();
     }
 }
 
 function openAuth() {
-    // Check agar user login hai toh card na dikhaye
     const session = localStorage.getItem('userSession');
     if (session && session !== "null" && session !== "") {
         handleAddToCart();

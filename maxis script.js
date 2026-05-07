@@ -1,4 +1,12 @@
 /**
+ * ALYERA - MAXIS PAGE MASTER SCRIPT (FIXED)
+ */
+
+// --- 1. GLOBAL ELEMENTS ---
+const productModal = document.getElementById('productModal');
+const authPopup = document.getElementById('authPopup');
+
+/**
  * Sidebar Toggle Function
  */
 function toggleMenu(isOpen) {
@@ -54,13 +62,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-/**
- * ALYERA - UNIFIED LOGIC CONTROL
- */
-const productModal = document.getElementById('productModal');
-const authPopup = document.getElementById('authPopup');
-
-// --- 1. PRODUCT MODAL OPEN ---
+// --- 2. PRODUCT MODAL OPEN & SETUP ---
 function openProduct(title, price, imgList, code, color, fabric, description) {
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalPrice').innerText = price;
@@ -96,7 +98,6 @@ function openProduct(title, price, imgList, code, color, fabric, description) {
     setupToggles();
 }
 
-// --- 2. ACCORDION / TOGGLE LOGIC ---
 function setupToggles() {
     const headers = document.querySelectorAll('.spec-header');
     headers.forEach(header => {
@@ -117,7 +118,6 @@ function setupToggles() {
     });
 }
 
-// --- 3. QUANTITY LOGIC ---
 function changeQty(val) {
     const qtyInput = document.getElementById('prodQty');
     if (!qtyInput) return;
@@ -131,29 +131,58 @@ function resetQty() {
     if (qtyInput) qtyInput.value = 1;
 }
 
-// --- 4. NEW: AUTH & ADD TO CART LOGIC ---
+// --- 3. UPDATED: AUTH & ADD TO CART (MAXI SPECIAL) ---
 function handleAddToCart() {
     const session = localStorage.getItem('userSession');
 
     if (session && session !== "null" && session !== "") {
-        // AGAR LOGIN HAI
+        // --- DATA COLLECTION START ---
+        const title = document.getElementById('modalTitle').innerText;
+        const priceRaw = document.getElementById('modalPrice').innerText;
+        const img = document.getElementById('mainDetailImg').src;
+        const id = document.getElementById('designCode').innerText || title;
+        const qty = parseInt(document.getElementById('prodQty').value) || 1;
+        const size = document.querySelector('.size-options span.active')?.innerText || "M";
+
+        // Convert Price to Number (e.g., "Rs. 5,000" -> 5000)
+        const price = parseFloat(priceRaw.replace(/[^\d.]/g, '')) || 0;
+
+        // Get existing cart or create new
+        let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity += qty;
+        } else {
+            cart.push({
+                id: id,
+                name: title,
+                price: price,
+                image: img,
+                quantity: qty,
+                size: size
+            });
+        }
+
+        // Save back to localStorage
+        localStorage.setItem('cartItems', JSON.stringify(cart));
+        // --- DATA COLLECTION END ---
+
         alert("✨ Successfully added to your ALYERA bag!");
         
         if (authPopup) {
             authPopup.style.display = 'none';
             authPopup.classList.remove('show-popup');
         }
-        document.body.style.overflow = 'auto';
+        closeModal();
     } 
     else {
-        // AGAR LOGIN NAHI HAI
         openAuth();
     }
 }
 
 function openAuth() {
     const session = localStorage.getItem('userSession');
-    // Agar user pehle se login ho toh card na dikhayein
     if (session && session !== "null" && session !== "") {
         handleAddToCart();
         return;

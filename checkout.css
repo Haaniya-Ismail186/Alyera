@@ -1,0 +1,242 @@
+:root {
+    --primary: #5d4037;   /* Deep Espresso */
+    --accent: #8d6e63;    /* Mocha */
+    --bg: #fdfaf5;        /* Vanilla Cream */
+    --white: #ffffff;
+    --text: #2d2421;
+    --border: #f0e6e3;
+    --success: #2e7d32;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.checkout-wrapper {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* Header */
+.checkout-header { 
+    margin-bottom: 40px; 
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+}
+.checkout-header h1 { font-size: 32px; margin-top: 10px; }
+.back-link { 
+    text-decoration: none; color: var(--accent); 
+    font-weight: 700; display: flex; align-items: center; gap: 8px;
+    font-size: 14px; transition: 0.3s;
+}
+.back-link:hover { color: var(--primary); }
+
+/* --- Layout Grid (Updated for Right Side Summary) --- */
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1fr 400px; /* Left column takes space, Right is fixed */
+    gap: 40px;
+    align-items: start; /* Dono columns top se start honge */
+}
+
+.card {
+    background: var(--white);
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(93, 64, 55, 0.05);
+    margin-bottom: 25px;
+    border: 1px solid rgba(141, 110, 99, 0.1);
+}
+
+/* Sticky Summary Logic */
+.order-summary {
+    position: sticky;
+    top: 30px; /* Scroll karte waqt top se gap */
+    z-index: 10;
+}
+
+h3 { margin-bottom: 25px; color: var(--primary); display: flex; align-items: center; gap: 12px; font-size: 20px; }
+
+/* Form Inputs */
+.input-group, .input-row { margin-bottom: 20px; }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    font-size: 15px;
+    transition: 0.3s;
+    background: #fafafa;
+}
+
+input:focus { 
+    border-color: var(--primary); 
+    outline: none; 
+    background: #fff; 
+    box-shadow: 0 0 0 4px rgba(93, 64, 55, 0.05); 
+}
+
+/* --- Payment Grid --- */
+.payment-grid {
+    display: grid;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.pay-option input[type="radio"] { display: none; }
+
+.pay-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    transition: 0.3s;
+    cursor: pointer;
+    background: #fff;
+}
+
+.pay-box:hover {
+    border-color: var(--accent);
+    background: #fffcfb;
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background: var(--bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.icon-circle i { font-size: 24px; color: var(--primary); }
+
+.pay-info strong {
+    display: block;
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.pay-info small {
+    display: block;
+    font-size: 12px;
+    color: #888;
+}
+
+/* Selected State */
+.pay-option input:checked + .pay-box {
+    border-color: var(--primary);
+    background: #fdfaf5;
+    box-shadow: 0 8px 20px rgba(93, 64, 55, 0.08);
+}
+
+.pay-option input:checked + .pay-box .icon-circle {
+    background: var(--primary);
+    color: #fff;
+}
+
+.pay-option input:checked + .pay-box .icon-circle i { color: #fff; }
+
+/* --- Order Summary Details --- */
+.mini-cart-list { max-height: 350px; overflow-y: auto; margin-bottom: 25px; padding-right: 10px; }
+.mini-cart-list::-webkit-scrollbar { width: 5px; }
+.mini-cart-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+.checkout-item { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; }
+.checkout-item img { width: 65px; height: 85px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
+.checkout-item h4 { font-size: 14px; margin-bottom: 4px; color: var(--text); }
+.checkout-item p { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+.summary-details .row { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 500; }
+.summary-details hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.row.total { font-size: 24px; font-weight: 800; color: var(--primary); }
+
+.place-order-btn {
+    width: 100%; background: var(--primary); color: white; border: none;
+    padding: 20px; border-radius: 20px; font-weight: 700; font-size: 18px;
+    cursor: pointer; margin-top: 10px; transition: 0.4s ease;
+}
+
+.place-order-btn:hover { background: var(--text); transform: translateY(-3px); }
+
+/* Animation */
+.animate-spin { animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* --- Responsive Fix (Mobile par Summary niche aa jayegi) --- */
+@media (max-width: 1024px) {
+    .checkout-container { 
+        grid-template-columns: 1fr; /* Single column for tablets/mobile */
+        gap: 30px; 
+    }
+    .order-summary { 
+        position: static; /* Mobile par sticky zarurat nahi */
+    }
+}
+
+@media (max-width: 600px) {
+    .input-row { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+    .checkout-header h1 { font-size: 24px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Layout ko columns mein divide karne ke liye */
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1fr 400px; /* Left side flexible, Right side 400px */
+    gap: 40px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Jab screen choti ho (Mobile) toh summary niche aa jaye */
+@media (max-width: 1024px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Summary ko scroll ke sath move karne ke liye (Sticky) */
+.order-summary {
+    position: sticky;
+    top: 20px;
+}
+
+/* Card ki basic styling taake gaps sahi lagein */
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
