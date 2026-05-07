@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | ALYERA</title>
+    <link rel="stylesheet" href="signup-style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p>Join Alyera for a premium shopping experience.</p>
+            
+            <form id="signupForm">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" id="fname" placeholder="John" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lname" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Min. 8 characters" required>
+                </div>
+
+                <button type="submit" class="btn-primary">CREATE ACCOUNT</button>
+            </form>
+
+            <p class="switch-text">Already have an account? <a href="login.html">Login</a></p>
+            <a href="index.html" class="back-link"><i class="ph ph-arrow-left"></i> Back to Store</a>
+        </div>
+    </div>
+
+    <script src="signup-script.js"></script>
+</body>
+</html>

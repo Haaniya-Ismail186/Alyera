@@ -1,62 +1,82 @@
 /**
- * Sidebar Toggle Function
- * Isse menu slider open aur close hoga
+ * SAYA - FINAL STABLE SCRIPT
  */
-function toggleMenu(isOpen) {
-    const sidebar = document.getElementById('mobileSidebar');
-    
-    if (sidebar) {
-        if (isOpen) {
-            // Sidebar ko "active" class dena (Left: 0 ho jayega)
-            sidebar.classList.add('active');
-            // Background scroll disable karna premium feel ke liye
-            document.body.style.overflow = 'hidden'; 
-        } else {
-            // Sidebar se "active" class hatana (Left: -100% ho jayega)
-            sidebar.classList.remove('active');
-            // Scroll wapas enable karna
-            document.body.style.overflow = 'auto';
-        }
+
+// --- 1. PAGE LOAD PAR FORAN CHECK KAREIN ---
+document.addEventListener('DOMContentLoaded', () => {
+    checkUserSession();
+});
+
+function checkUserSession() {
+    const session = localStorage.getItem('userSession');
+    const authPopup = document.getElementById('authPopup');
+
+    if (session) {
+        console.log("User Logged In: Card will be bypassed.");
+        // Agar ghalti se popup open reh gaya ho toh band kardein
+        if (authPopup) authPopup.style.display = 'none';
+    } else {
+        console.log("No User Found: Card will show on Add to Cart.");
     }
 }
 
-/**
- * Navbar Scroll Effect
- * Jab user 50px se niche scroll karega toh navbar thoda compact ho jayega
- */
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.padding = "5px 0";
-        navbar.style.boxShadow = "0 2px 15px rgba(0,0,0,0.08)";
+// --- 2. ADD TO CART LOGIC (FORCEFUL) ---
+function handleAddToCart() {
+    // Refresh the check from storage
+    const session = localStorage.getItem('userSession');
+
+    if (!session) {
+        // Agar session nahi hai (Khali hai ya null)
+        openAuth();
     } else {
-        navbar.style.padding = "0";
-        navbar.style.boxShadow = "none";
+        // Agar session mil gaya (Login hai)
+        closeAuth(); // Ensure popup is hidden
+        alert("SAYA: Item added to your bag! ✨");
+        
+        // Yahan aap apna cart ka functional code likh sakti hain
     }
-});
+}
 
-/**
- * Click Outside to Close
- * Agar user sidebar ke bahar click kare toh sidebar khud band ho jaye
- */
-document.addEventListener('click', (event) => {
+// --- 3. AUTH POPUP CONTROLS ---
+function openAuth() {
+    const authPopup = document.getElementById('authPopup');
+    if (authPopup) {
+        authPopup.style.display = 'flex';
+        authPopup.classList.add('show-popup');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeAuth() {
+    const authPopup = document.getElementById('authPopup');
+    if (authPopup) {
+        authPopup.style.display = 'none';
+        authPopup.classList.remove('show-popup');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// --- 4. SIDEBAR & SEARCH ---
+function toggleMenu(isOpen) {
     const sidebar = document.getElementById('mobileSidebar');
-    const menuBtn = document.getElementById('menuBtn');
-
-    // Check agar click sidebar ke bahar aur menu button ke bahar hua hai
-    if (sidebar.classList.contains('active')) {
-        if (!sidebar.contains(event.target) && !menuBtn.contains(event.target)) {
-            toggleMenu(false);
-        }
+    if (sidebar) {
+        sidebar.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : 'auto';
     }
-});
+}
 
-/**
- * Esc Key to Close
- * Keyboard se 'Escape' dabane par bhi menu band ho jayega
- */
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        toggleMenu(false);
+function toggleSearch() {
+    const drawer = document.getElementById('searchDrawer');
+    if (drawer) {
+        drawer.classList.toggle('open');
+        document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : 'auto';
     }
-});
+}
+
+// --- 5. OUTSIDE CLICK PROTECTION ---
+window.onclick = function(event) {
+    const authPopup = document.getElementById('authPopup');
+    if (event.target === authPopup) {
+        closeAuth();
+    }
+};

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ALYERA</title>
+    <link rel="stylesheet" href="contact-style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <span class="subtitle">Get In Touch</span>
+            <h2>Visit Our Studio</h2>
+            <p>Have a question about our premium collection? Our team is here to assist you with personalized styling and order inquiries.</p>
+            
+            <!-- <div class="info-item">
+                <i class="ph ph-map-pin"></i>
+                <div>
+                    <h4>Location</h4>
+                    <p>123 Luxury Street, Fashion District, Karachi, Pakistan</p>
+                </div>
+            </div> -->
+
+            <div class="info-item">
+                <i class="ph ph-phone"></i>
+                <div>
+                    <h4>Phone</h4>
+                    <p>+92 300 1234567</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="ph ph-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p>support@alyera.com</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                <a href="#"><i class="ph ph-pinterest-logo"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <form id="contactForm" action="https://formspree.io/f/maqaoljr" method="POST">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" name="subject" placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-send">SEND MESSAGE</button>
+            </form>
+            <div id="formStatus" style="margin-top: 20px; font-size: 14px; display: none;"></div>
+        </div>
+    </div>
+
+    <script src="contact-script.js"></script>
+</body>
+</html>

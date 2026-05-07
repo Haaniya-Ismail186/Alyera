@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | ALYERA</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="account-style.css">
+</head>
+<body>
+
+    <div class="account-wrapper">
+        <div class="account-container">
+            
+            <aside class="account-sidebar">
+                <div class="sidebar-header">
+                    <div class="brand-logo">ALYERA</div>
+                    <p class="membership-status">Premium Member</p>
+                </div>
+
+                <div class="user-profile-summary">
+                    <div class="avatar-wrapper">
+                        <span id="avatarLetter">A</span>
+                    </div>
+                    <div class="user-meta">
+                        <h4 id="sidebarName">Guest User</h4>
+                        <p id="sidebarEmail">guest@alyera.com</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" onclick="showTab('orders', this)">
+                        <i class="ph ph-handbag"></i> 
+                        <span>My Orders</span>
+                    </button>
+                    <button class="nav-item" onclick="showTab('profile', this)">
+                        <i class="ph ph-user-focus"></i> 
+                        <span>Profile Settings</span>
+                    </button>
+                    <button class="nav-item" onclick="showTab('address', this)">
+                        <i class="ph ph-map-trifold"></i> 
+                        <span>Saved Addresses</span>
+                    </button>
+                </nav>
+
+                <button class="logout-btn" onclick="handleLogout()">
+                    <i class="ph ph-sign-out"></i>
+                    <span>Logout</span>
+                </button>
+            </aside>
+
+            <main class="content-area">
+                
+                <section id="ordersTab" class="tab-panel active">
+                    <div class="section-header">
+                        <h2>Order History</h2>
+                        <p>View and track your previous purchases</p>
+                    </div>
+                    
+                    <div class="empty-state-card">
+                        <div class="empty-icon"><i class="ph ph-package"></i></div>
+                        <h3>No Orders Yet</h3>
+                        <p>When you buy something, it will appear here.</p>
+                        <a href="index.html" class="primary-btn">Start Shopping</a>
+                    </div>
+                </section>
+
+                <section id="profileTab" class="tab-panel">
+                    <div class="section-header">
+                        <h2>Profile Settings</h2>
+                        <p>Manage your personal information and preferences</p>
+                    </div>
+
+                    <div class="glass-card form-grid">
+                        <div class="input-field">
+                            <label>Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="ph ph-user"></i>
+                                <input type="text" id="editName" placeholder="Enter your name">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label>Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="ph ph-phone"></i>
+                                <input type="tel" id="editPhone" placeholder="+92 300 0000000">
+                            </div>
+                        </div>
+                        <div class="input-field full-width">
+                            <label>Email Address</label>
+                            <div class="input-wrapper disabled">
+                                <i class="ph ph-envelope"></i>
+                                <input type="email" id="editEmail" readonly>
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label>Gender</label>
+                            <div class="input-wrapper">
+                                <i class="ph ph-gender-intersex"></i>
+                                <select id="editGender">
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <label>Date of Birth</label>
+                            <div class="input-wrapper">
+                                <i class="ph ph-calendar"></i>
+                                <input type="date" id="editDob">
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <button class="save-changes-btn" onclick="updateProfile()">Save Changes</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="addressTab" class="tab-panel">
+                    <div class="section-header flex-header">
+                        <div>
+                            <h2>Shipping Addresses</h2>
+                            <p>Manage your delivery locations</p>
+                        </div>
+                        <button class="add-address-trigger" onclick="toggleAddressForm()">
+                            <i class="ph ph-plus-circle"></i> Add New
+                        </button>
+                    </div>
+
+                    <div class="address-cards-container" id="addressList">
+                        <div class="address-card featured">
+                            <div class="card-badge">Default</div>
+                            <div class="address-info">
+                                <h4><i class="ph ph-house"></i> Home</h4>
+                                <p>Plot #45, Street 12, Phase 8, DHA, Karachi, Pakistan</p>
+                                <span class="phone-info">+92 312 8899001</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-link">Edit</button>
+                                <button class="action-link delete">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="addressForm" class="glass-card address-form" style="display: none;">
+                        <h3>New Delivery Address</h3>
+                        <div class="form-grid">
+                            <div class="input-field full-width">
+                                <label>Address Label</label>
+                                <input type="text" placeholder="e.g. Office / Home">
+                            </div>
+                            <div class="input-field full-width">
+                                <label>Full Address</label>
+                                <textarea rows="3" placeholder="House number, Street, Area..."></textarea>
+                            </div>
+                            <div class="input-field">
+                                <input type="text" placeholder="City">
+                            </div>
+                            <div class="input-field">
+                                <input type="text" placeholder="Zip Code">
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <button class="secondary-btn" onclick="toggleAddressForm()">Cancel</button>
+                            <button class="save-changes-btn">Save Address</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="account-script.js"></script>
+</body>
+</html>

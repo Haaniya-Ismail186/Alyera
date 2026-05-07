@@ -1,0 +1,97 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #FDFBF7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.contact-container {
+    background: #fff;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(93, 64, 55, 0.1);
+    border: 1px solid #F5F5DC;
+}
+
+.contact-info {
+    flex: 1;
+    background-color: #5D4037;
+    padding: 60px;
+    color: #F5F5DC;
+}
+
+.contact-info .subtitle {
+    font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase; opacity: 0.8;
+}
+
+.contact-info h2 { font-size: 36px; margin: 15px 0 25px; font-weight: 500; }
+
+.info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 30px; margin-top: 50px; }
+.info-item i { font-size: 24px; color: #B88E2F; }
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #F5F5DC; /* Beige color */
+    font-size: 22px;
+    text-decoration: none; /* Underline khatam karne ke liye */
+    border: none;          /* Kisi bhi qism ka border hatane ke liye */
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #B88E2F; /* Gold on hover */
+    text-decoration: none;
+}
+
+.contact-form {
+    flex: 1.2; padding: 60px; background: #fff;
+}
+
+.form-group { margin-bottom: 25px; }
+.form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: #5D4037; margin-bottom: 8px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%; padding: 12px 0; border: none;
+    border-bottom: 1px solid #D7CCC8; outline: none;
+    background: transparent; font-size: 15px; transition: 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus { border-bottom-color: #8B7355; }
+
+.btn-send {
+    background: #5D4037; color: #F5F5DC; border: none;
+    padding: 16px 40px; border-radius: 8px; font-weight: 600;
+    cursor: pointer; transition: 0.3s;
+}
+
+.btn-send:hover { background: #3E2723; transform: translateY(-2px); }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-container { flex-direction: column; }
+    .contact-info, .contact-form { padding: 40px; }
+}
+
+@media (max-width: 480px) {
+    .contact-info h2 { font-size: 28px; }
+    .contact-info, .contact-form { padding: 30px 20px; }
+}

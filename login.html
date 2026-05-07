@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ALYERA</title>
+    <link rel="stylesheet" href="login-style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div id="loginCard" class="auth-card">
+            <h2>Welcome Back</h2>
+            <p>Enter your details to stay connected.</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="email@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">LOGIN</button>
+            </form>
+            <p class="switch-text">Don't have an account? <a href="signup.html">Sign Up</a></p>
+        </div>
+
+        <div id="welcomeCard" class="auth-card" style="display: none;">
+            <i class="ph ph-check-circle success-icon"></i>
+            <h2>Logged In!</h2>
+            <p id="userDisplay"></p>
+            <button onclick="handleLogout()" class="btn-outline">LOGOUT</button>
+            <br>
+            <a href="index.html" class="back-link">Go to Home Page</a>
+        </div>
+    </div>
+
+    <script src="login-script.js"></script>
+</body>
+</html>

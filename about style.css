@@ -506,31 +506,35 @@ html {
 
 
 
+
+
 /* --- Craftsmanship Section (Reverse Row) --- */
 
 .about-row.reverse {
     display: flex;
     align-items: center;
-    gap: 80px;
+    justify-content: center; /* Center alignment for luxury feel */
+    gap: 40px;               /* Space between text and image */
     margin-top: 100px;
-    flex-direction: row; /* Text Left, Image Right */
+    padding: 0 5%;           /* Side spacing for desktop */
+    flex-wrap: wrap;         /* Elements ko wrap hone mein madad deta hai */
 }
 
 /* Image Container */
 .about-row.reverse .about-image {
     flex: 1;
+    min-width: 300px;        /* Mobile par width control karne ke liye */
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    margin-right: 150px;
 }
 
 .about-row.reverse .about-image img {
-    width: 100%;            /* Container ki poori width */
-    max-width: 550px;       /* Zyada bari na ho jaye */
-    height: 600px;          /* Luxury look ke liye height fix rakhi hai */
-    object-fit: cover;      /* Picture frame mein sahi fit hogi */
+    width: 100%;
+    max-width: 550px;
+    height: 600px;           /* Desktop height */
+    object-fit: cover;
     transition: transform 0.6s ease;
 }
 
@@ -541,15 +545,16 @@ html {
 /* Text Container */
 .about-row.reverse .about-text {
     flex: 1;
-    text-align: left; /* Text ko left align rakha hai */
-    margin-left: 220px;
+    min-width: 300px;
+    padding: 20px;           /* Text ke charon taraf barabar space */
+    max-width: 600px;        /* Text line length control karne ke liye */
 }
 
 .about-row.reverse .about-text .subtitle {
     display: block;
     font-size: 12px;
     letter-spacing: 4px;
-    color: #B88E2F; /* Gold color */
+    color: #B88E2F;
     margin-bottom: 20px;
     font-weight: 600;
     text-transform: uppercase;
@@ -557,7 +562,7 @@ html {
 
 .about-row.reverse .about-text h2 {
     font-size: 38px;
-    color: #3E2723; /* Dark Brown */
+    color: #3E2723;
     margin-bottom: 25px;
     font-weight: 400;
     letter-spacing: 2px;
@@ -571,20 +576,186 @@ html {
     margin-bottom: 20px;
 }
 
-/* --- Mobile Responsive --- */
+/* --- Responsive Media Queries --- */
+
+/* Tablets (iPad/Laptops) */
 @media (max-width: 1024px) {
     .about-row.reverse {
-        flex-direction: column-reverse; /* Mobile par image upar, text niche */
-        gap: 40px;
+        gap: 30px;
+        margin-top: 60px;
+    }
+
+    .about-row.reverse .about-text h2 {
+        font-size: 30px;
+    }
+
+    .about-row.reverse .about-image img {
+        height: 450px; /* Tablet par height thodi kam */
+    }
+}
+
+/* Mobile Phones (Smartphones) */
+@media (max-width: 768px) {
+    .about-row.reverse {
+        flex-direction: column-reverse; /* Image niche, Text upar (Luxury standard) */
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .about-row.reverse .about-text {
+        margin: 0; /* Purane margin reset */
+        padding: 0;
         text-align: center;
     }
-    
-    .about-row.reverse .about-text {
-        text-align: center;
+
+    .about-row.reverse .about-image {
+        margin: 0; /* Purane margin reset */
+        width: 100%;
+    }
+
+    .about-row.reverse .about-text h2 {
+        font-size: 26px;
+        margin-bottom: 15px;
     }
 
     .about-row.reverse .about-image img {
         width: 100%;
-        height: 400px;
+        height: 350px; /* Mobile par optimal height */
+        max-width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* --- Sidebar Main Container --- */
+.search-sidebar {
+    position: fixed;
+    top: 0; 
+    right: -100%; /* Default hidden (Using % is better for responsiveness) */
+    width: 400px; 
+    height: 100vh;
+    background: #ffffff; 
+    z-index: 10001;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex; 
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+}
+
+.search-sidebar.open { 
+    right: 0 !important; 
+}
+
+/* Background Overlay */
+.drawer-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); 
+    z-index: 10000;
+    display: none;
+    backdrop-filter: blur(2px); /* Modern touch */
+}
+
+/* Header Styling */
+.drawer-header { 
+    padding: 30px 25px 15px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.header-title { 
+    font-size: 15px; 
+    letter-spacing: 1.2px; 
+    font-weight: 500; 
+    color: #1a1a1a; 
+}
+
+.close-icon { 
+    font-size: 22px; 
+    cursor: pointer; 
+    color: #333; 
+    transition: 0.3s;
+}
+
+.close-icon:hover { transform: rotate(90deg); }
+
+/* Body Styling */
+.drawer-body { 
+    padding: 10px 30px; 
+    overflow-y: auto; /* Agar results zyada hon to scroll ho sake */
+}
+
+.search-field-container { 
+    position: relative; 
+}
+
+.search-field-container input {
+    width: 100%; 
+    padding: 13px 45px 13px 20px;
+    border: 1px solid #e5e5e5; 
+    border-radius: 30px; 
+    outline: none; 
+    font-size: 14px; 
+    color: #444;
+    transition: border-color 0.3s;
+}
+
+.search-field-container input:focus {
+    border-color: #000;
+}
+
+.field-icon { 
+    position: absolute; 
+    right: 20px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #888; 
+    font-size: 18px; 
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================== */
+
+/* Tablet aur Chote Laptops (Max 768px) */
+@media screen and (max-width: 768px) {
+    .search-sidebar {
+        width: 350px; /* Thoda chota sidebar */
+    }
+}
+
+/* Mobile Phones (Max 480px) */
+@media screen and (max-width: 480px) {
+    .search-sidebar {
+        width: 100%; /* Full screen width for mobile */
+        right: -100%; /* Ensure it slides from off-screen */
+    }
+
+    .drawer-header {
+        padding: 20px 20px 10px 20px; /* Kam padding mobile par */
+    }
+
+    .header-title {
+        font-size: 13px; /* Smaller text for mobile */
+    }
+
+    .drawer-body {
+        padding: 10px 20px; /* Balanced padding for inputs */
+    }
+    
+    .search-field-container input {
+        padding: 11px 40px 11px 18px; /* Slightly smaller input */
+        font-size: 13px;
     }
 }

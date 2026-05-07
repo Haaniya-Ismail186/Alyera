@@ -1,0 +1,1197 @@
+:root {
+    --white: #FFFFFF;
+    --beige: #F9F6F2;
+    --dark-brown: #3E2723;
+    --gold: #B88E2F;
+    --nav-height-desktop: 90px;
+    --nav-height-mobile: 70px;
+}
+
+/* --- Base Reset --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    text-decoration: none; 
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body { 
+    font-family: 'Montserrat', sans-serif; 
+    background-color: transparent; 
+    color: var(--dark-brown);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Navbar Container --- */
+.navbar { 
+    width: 100%; 
+    border-bottom: 1px solid var(--beige); 
+    position: fixed; 
+    top: 0; 
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000; 
+    transition: all 0.3s ease;
+}
+
+.nav-container { 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    padding: 0 5%; 
+}
+
+/* --- Top Row: Logo & Icons --- */
+.top-row { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    height: var(--nav-height-desktop); 
+}
+
+/* Equal width columns for perfect centering */
+.nav-left, .nav-right { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+}
+
+.nav-center { 
+    flex: 2; 
+    display: flex; 
+    justify-content: center;
+    text-align: center;
+    margin-left: -5px;
+}
+
+.nav-right { 
+    justify-content: flex-end; 
+    gap: 20px; 
+}
+
+.logo-text { 
+    font-size: 2.2rem; 
+    letter-spacing: 10px; 
+    font-weight: 300; 
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--dark-brown);
+    transition: 0.3s ease;
+}
+
+.logo-text:hover {
+    color: var(--gold);
+}
+
+.nav-icon { 
+    color: var(--dark-brown); 
+    font-size: 1.4rem; 
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.nav-icon:hover { 
+    color: var(--gold); 
+    transform: translateY(-2px);
+}
+
+/* --- Desktop Menu --- */
+.bottom-row { 
+    padding-bottom: 20px; 
+    display: flex; 
+    justify-content: center; 
+}
+
+.desktop-menu { 
+    display: flex; 
+    gap: 40px; 
+}
+
+.desktop-menu a { 
+    font-size: 12px; 
+    font-weight: 500; 
+    color: var(--dark-brown); 
+    letter-spacing: 2px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.desktop-menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 1px;
+    left: 0;
+    bottom: -5px;
+    background: var(--gold);
+    transition: 0.3s ease;
+}
+
+.desktop-menu a:hover::after {
+    width: 100%;
+}
+
+.desktop-menu a:hover { 
+    color: var(--gold); 
+}
+
+/* --- Mobile Sidebar --- */
+.mobile-sidebar { 
+    position: fixed; 
+    top: 0; 
+    left: -100%; 
+    width: 300px; 
+    height: 100vh; 
+    background: var(--beige); 
+    z-index: 2000; 
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+    padding: 80px 40px; 
+    box-shadow: 10px 0 30px rgba(0,0,0,0.05);
+    overflow-y: auto;
+}
+
+.mobile-sidebar.active {
+    left: 0;
+}
+
+.close-btn { 
+    position: absolute; 
+    top: 25px; 
+    right: 25px; 
+    font-size: 2rem; 
+    cursor: pointer;
+    color: var(--dark-brown);
+    transition: 0.3s ease;
+}
+
+.close-btn:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+.mobile-links li { 
+    margin-bottom: 25px; 
+    border-bottom: 1px solid rgba(62, 39, 35, 0.05); 
+    padding-bottom: 10px; 
+}
+
+.mobile-links a { 
+    font-size: 14px; 
+    color: var(--dark-brown); 
+    letter-spacing: 2px;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.mobile-links a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+/* --- Laptop par Toggle Hide --- */
+.menu-trigger { 
+    display: none !important; 
+    background: none; 
+    border: none; 
+    font-size: 1.8rem; 
+    cursor: pointer; 
+    color: var(--dark-brown);
+    transition: 0.3s ease;
+}
+
+.menu-trigger:hover {
+    color: var(--gold);
+}
+
+/* --- RESPONSIVE QUERIES --- */
+
+/* Tablets & Small Laptops */
+@media (max-width: 1024px) {
+    .menu-trigger { 
+        display: flex !important; 
+    }
+
+    .bottom-row { 
+        display: none !important; 
+    }
+
+    .desktop-only { 
+        display: none !important; 
+    }
+    
+    .top-row { 
+        height: var(--nav-height-mobile); 
+    }
+    
+    .logo-text { 
+        font-size: 1.5rem; 
+        letter-spacing: 6px; 
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+
+    .nav-container { 
+        padding: 0 15px; 
+    }
+    
+    .logo-text { 
+        font-size: 1.2rem; 
+        letter-spacing: 3px; 
+    }
+
+    .nav-right { 
+        gap: 12px; 
+    }
+    
+    .nav-icon { 
+        font-size: 1.2rem; 
+    }
+    
+    .menu-trigger { 
+        font-size: 1.6rem; 
+    }
+    
+    .mobile-sidebar { 
+        width: 85%; 
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- 1. Variables & Base Setup --- */
+:root {
+    --white: #FFFFFF;
+    --beige: #F9F6F2;
+    --dark-brown: #3E2723;
+    --gold: #B88E2F;
+    --text-muted: #6D5D50;
+    --border: #EADED2;
+    --nav-height-desktop: 90px;
+    --nav-height-mobile: 70px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--dark-brown);
+    line-height: 1.5;
+}
+
+/* --- 2. Header Section --- */
+.collection-header {
+    text-align: center;
+    padding: 60px 20px;
+    /* background: var(--beige); */
+    margin-top: 80px;
+}
+
+.header-tag {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.header-title {
+    font-size: 45px;
+    font-weight: 400;
+    margin: 15px 0;
+    text-transform: uppercase;
+    color: var(--dark-brown);
+    gap: 2px;
+}
+
+.header-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+}
+
+.header-desc {
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+/* --- 3. Product Grid (Responsive) --- */
+.content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 15px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+@media (min-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+    }
+}
+
+.product-card {
+    cursor: pointer;
+    text-align: center;
+}
+
+.img-container {
+    position: relative;
+    /* Yahan 3/4 ko 2/3 kar diya hai height barhane ke liye */
+    aspect-ratio: 2/3; 
+    overflow: hidden;
+    background: var(--beige);
+    margin-bottom: 15px;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.product-card:hover .img-container img {
+    transform: scale(1.05);
+}
+
+.quick-view {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(62, 39, 35, 0.8);
+    color: var(--white);
+    padding: 10px 0;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.product-card:hover .quick-view {
+    opacity: 1;
+}
+
+.product-info h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--dark-brown);
+}
+
+.product-info p {
+    font-size: 15px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.detail-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #EADED2;
+}
+
+.category-tag {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: #6D5D50;
+    text-transform: uppercase;
+    font-weight: 620;
+    margin-bottom: 10px;
+}
+
+#modalTitle {
+    font-size: 30px;
+    font-weight: 500;
+    color: #3E2723;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.price-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #B88E2F;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+@media (max-width: 768px) {
+    #modalTitle {
+        font-size: 20px;
+    }
+    .price-text {
+        font-size: 19px;
+    }
+}
+
+/* --- 4. Product Modal (Detail View) --- */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    position: relative;
+}
+
+.close-modal {
+    position: fixed;
+    right: 25px;
+    top: 25px;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 1100;
+    color: var(--dark-brown);
+}
+
+.modal-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+@media (min-width: 992px) {
+    .modal-flex {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .modal-gallery { width: 55%; }
+    .modal-details { width: 45%; position: sticky; top: 40px; }
+}
+
+.main-img-box {
+    /* Detail modal image ki height bhi barha di hai */
+    aspect-ratio: 2/3; 
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--beige);
+}
+
+.main-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumb-strip {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.thumb-strip img {
+    width: 80px;
+    height: 120px; /* Thumbs ki height thodi barha di hai matching ke liye */
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.thumb-strip img.active {
+    border-color: var(--dark-brown);
+}
+
+/* --- 5. Detail Info Typography --- */
+.quick-desc p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* --- 6. Size Selection (Clean Squares) --- */
+.size-section {
+    margin: 30px 0;
+}
+
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.size-options {
+    display: flex;
+    gap: 10px;
+}
+
+.size-options span {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.size-options span.active, .size-options span:hover {
+    background: var(--dark-brown);
+    color: var(--white);
+    border-color: var(--dark-brown);
+}
+
+/* --- 7. Purchase Controls --- */
+.purchase-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.quantity-selector {
+    display: flex;
+    border: 1px solid var(--border);
+    height: 50px;
+    background: var(--beige);
+}
+
+.quantity-selector button {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--dark-brown);
+}
+
+.quantity-selector input {
+    width: 60px;
+    text-align: center;
+    border: none;
+    background: none;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.main-cart-btn {
+    width: 100%;
+    height: 55px;
+    background: var(--dark-brown);
+    color: var(--white);
+    border: none;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* --- 8. Accordion --- */
+.product-specs {
+    border-top: 1px solid var(--border);
+}
+
+.spec-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.spec-header {
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.spec-content {
+    display: none;
+    padding-bottom: 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.spec-item.active .spec-content {
+    display: block;
+}
+
+/* --- 9. Auth Popup --- */
+.auth-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(62, 39, 35, 0.9);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.auth-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.auth-link {
+    padding: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.login-btn { background: var(--dark-brown); color: var(--white); }
+.signup-btn { border: 1px solid var(--dark-brown); color: var(--dark-brown); }
+
+.guest-btn {
+    margin-top: 20px;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+/* --- 10. Table Style --- */
+.size-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.size-table th, .size-table td {
+    padding: 10px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Footer Styling --- */
+.footer {
+    background-color: var(--beige);
+    color: var(--dark-brown);
+    padding: 80px 5% 30px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr; /* Columns adjustment */
+    gap: 40px;
+}
+
+.footer-column h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: var(--dark-brown);
+    font-size: 13px;
+    transition: color 0.3s;
+    opacity: 0.8;
+}
+
+.footer-column ul li a:hover {
+    color: var(--gold);
+    opacity: 1;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.brand-col p {
+    font-size: 13px;
+    max-width: 250px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    color: var(--dark-brown);
+    transition: transform 0.3s;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px);
+    color: var(--gold);
+}
+
+/* Newsletter Form */
+.newsletter p {
+    font-size: 13px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.newsletter-form {
+    display: flex;
+    border-bottom: 1px solid var(--dark-brown);
+    padding-bottom: 5px;
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    outline: none;
+    flex: 1;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--dark-brown);
+}
+
+.newsletter-form button {
+    background: transparent;
+    border: none;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    color: var(--dark-brown);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    max-width: 1400px;
+    margin: 60px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    opacity: 0.5;
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .brand-col p, .newsletter-form {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .social-links {
+        justify-content: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Updated Responsive Auth Card (Brown & Beige Theme) --- */
+
+/* Auth Overlay Background */
+.auth-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(46, 33, 27, 0.7); /* Dark Brown translucent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    backdrop-filter: blur(5px);
+    padding: 20px; /* Mobile screen edges se gap ke liye */
+}
+
+/* Jab "show-popup" class add ho */
+.auth-overlay.show-popup {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Central Card Style */
+.auth-card {
+    background: #FFFFFF; /* Pure White */
+    width: 100%;
+    max-width: 420px; /* Desktop max width */
+    padding: 45px 35px;
+    border-radius: 24px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(93, 64, 55, 0.15);
+    border: 1px solid #F5F5DC; /* Beige border */
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.auth-overlay.show-popup .auth-card {
+    transform: translateY(0);
+}
+
+.close-auth {
+    position: absolute;
+    top: 20px; right: 20px;
+    border: none; background: #ffffff; /* Beige circle */
+    width: 35px; height: 35px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; cursor: pointer;
+    color: #5D4037;
+    transition: 0.3s;
+}
+
+.close-auth:hover { 
+    background: #5D4037; 
+    color: #F5F5DC; 
+}
+
+.auth-icon { 
+    font-size: 60px; 
+    color: #8B7355; 
+    margin-bottom: 20px; 
+}
+
+.auth-content h2 { 
+    font-size: 28px; 
+    color: #5D4037; 
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.auth-content p { 
+    color: #8B8B7A; 
+    font-size: 15px; 
+    margin-bottom: 30px; 
+    line-height: 1.6; 
+}
+
+/* Buttons Container */
+.auth-buttons { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+/* Login Button - Dark Brown */
+.btn-login {
+    background: #5D4037; 
+    color: #F5F5DC; 
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover { 
+    background: #3E2723; 
+    transform: translateY(-2px);
+}
+
+/* Signup Button - Beige */
+.btn-signup {
+    background:#ffffff; 
+    color: #5D4037; 
+    padding: 16px;
+    border: 1px solid #D7CCC8;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-signup:hover { 
+    background: #EDE6D6; 
+    transform: translateY(-2px);
+}
+
+.btn-guest {
+    margin-top: 25px;
+    background: none; border: none;
+    text-decoration: underline;
+    font-size: 14px; color: #8B7355;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* --- Responsive Media Queries --- */
+
+/* Tablets aur Chote Laptops (Max 768px) */
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 40px 25px;
+        max-width: 380px;
+    }
+    
+    .auth-content h2 {
+        font-size: 24px;
+    }
+}
+
+/* Mobile Phones (Max 480px) */
+@media (max-width: 480px) {
+    .auth-overlay {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 35px 20px;
+        border-radius: 20px;
+    }
+
+    .auth-icon {
+        font-size: 50px;
+    }
+
+    .auth-content h2 {
+        font-size: 22px;
+    }
+
+    .auth-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .btn-login, .btn-signup {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .close-auth {
+        top: 15px; right: 15px;
+        width: 30px; height: 30px;
+        font-size: 18px;
+    }
+}
+
+
+
+
+
+
+
+/* --- Color Variables for easy changes --- */
+:root {
+    --primary-brown: #5C4033;    /* Deep Brown for text/icons */
+    --accent-beige: #F5F5DC;     /* Classic Beige */
+    --light-beige: #FAF9F6;      /* Off-white/Cream for backgrounds */
+    --pure-white: #FFFFFF;
+    --border-color: #E2DED0;     /* Muted beige for borders */
+}
+
+/* --- Search Drawer --- */
+.search-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 400px;
+    height: 100vh;
+    background: var(--pure-white); /* Main background */
+    z-index: 10001;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(92, 64, 51, 0.1); /* Brownish shadow */
+}
+
+.search-drawer.open {
+    right: 0 !important;
+}
+
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(92, 64, 51, 0.2); /* Transparent Brown Overlay */
+    z-index: 10000;
+    display: none;
+    backdrop-filter: blur(3px);
+}
+
+/* --- Header Section --- */
+.search-drawer__header {
+    padding: 30px 25px 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--light-beige); /* Light beige header */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-drawer__title {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: var(--primary-brown); /* Brown Title */
+}
+
+.search-drawer__close {
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--primary-brown);
+}
+
+/* --- Body & Input --- */
+.search-drawer__body {
+    padding: 25px 30px;
+    background-color: var(--pure-white);
+}
+
+.search-form__input {
+    width: 100%;
+    padding: 13px 45px 13px 20px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 30px;
+    outline: none;
+    font-size: 14px;
+    color: var(--primary-brown);
+    background-color: var(--light-beige); /* Beige input field */
+    transition: all 0.3s ease;
+}
+
+.search-form__input:focus {
+    border-color: var(--primary-brown);
+    background-color: var(--pure-white);
+}
+
+.search-form__icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-brown);
+    font-size: 18px;
+}
+
+/* --- Results Area --- */
+.search-results {
+    margin-top: 20px;
+}
+
+.product-item {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.product-item:hover {
+    background-color: var(--light-beige); /* Hover effect in beige */
+}
+
+.product-item h4 {
+    color: var(--primary-brown);
+    font-weight: 500;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 480px) {
+    .search-drawer {
+        width: 100%;
+    }
+}

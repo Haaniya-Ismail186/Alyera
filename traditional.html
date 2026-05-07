@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alyera | Luxury Pret</title>
-    <link rel="stylesheet" href="traditional style.css">
+    <link rel="stylesheet" href="new arrival style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
@@ -21,7 +21,7 @@
             <li><a href="everyday.html" onclick="toggleMenu(false)">EVERYDAY</a></li>
             <li><a href="cord sets.html" onclick="toggleMenu(false)">CORD SETS</a></li>
             <li><a href="kaftan.html" onclick="toggleMenu(false)">KAFTAN</a></li>
-            <li><a href="maxisl.html" onclick="toggleMenu(false)">MAXIS</a></li>
+            <li><a href="maxis.html" onclick="toggleMenu(false)">MAXI</a></li>
             <li><a href="new arrival.html" onclick="toggleMenu(false)">NEW ARRIVAL</a></li>
             <li><a href="contact.html" onclick="toggleMenu(false)">CONTACT US</a></li>
         </ul>
@@ -39,11 +39,36 @@
                 <h1 class="logo-text">𝒜𝐿𝒴𝐸𝑅𝒜</h1>
             </div>
 
-            <div class="nav-right">
-                <a href="#" class="nav-icon"><i class="ph ph-magnifying-glass"></i></a>
-                <a href="#" class="nav-icon"><i class="ph ph-user"></i></a>
-                <a href="#" class="nav-icon"><i class="ph ph-shopping-bag"></i></a>
+
+<div class="nav-right">
+    <a href="javascript:void(0)" class="nav-icon" onclick="toggleSearch()">
+        <i class="ph ph-magnifying-glass"></i>
+    </a>
+    <a href="account.html" class="nav-icon"><i class="ph ph-user"></i></a>
+    <a href="cart.html" class="nav-icon"><i class="ph ph-shopping-bag"></i></a>
+</div>
+
+<div id="searchDrawer" class="search-drawer">
+    <div class="search-drawer__header">
+        <span class="search-drawer__title">SEARCH OUR SITE</span>
+        <i class="ph ph-x search-drawer__close" onclick="toggleSearch()"></i>
+    </div>
+
+    <div class="search-drawer__body">
+        <form id="searchForm" class="search-form" onsubmit="handleSearch(event)">
+            <div class="search-form__group">
+                <input type="text" id="drawerSearchInput" class="search-form__input" placeholder="Search" autocomplete="off" oninput="executeSearch()">
+                <i class="ph ph-magnifying-glass search-form__icon" onclick="triggerSubmit()"></i>
             </div>
+        </form>
+        
+        <div id="liveSearchResults" class="search-results"></div>
+    </div>
+</div>
+
+<div id="searchOverlay" class="search-overlay" onclick="toggleSearch()"></div>
+
+
         </div>
 
         <nav class="nav-container bottom-row">
@@ -53,13 +78,14 @@
                 <li><a href="traditional.html">TRADITIONAL</a></li>
                 <li><a href="everyday.html">EVERYDAY</a></li>
                  <li><a href="cord sets.html">CORD SETS</a></li>
-                <li><a href="kaftan .html">KAFTAN</a></li>
-                <li><a href="maxis.html">MAXIS</a></li>
+                <li><a href="kaftan.html">KAFTAN</a></li>
+                <li><a href="maxis.html">MAXI</a></li>
                 <li><a href="new arrival.html">NEW ARRIVAL</a></li>
                 <li><a href="contact.html">CONTACT US</a></li>
             </ul>
         </nav>
     </header>
+
 
 
 
@@ -240,7 +266,7 @@
                             <input type="number" id="prodQty" value="1" readonly>
                             <button onclick="changeQty(1)"><i class="ph ph-plus"></i></button>
                         </div>
-                        <button class="main-cart-btn" onclick="openAuth()">ADD TO SHOPPING BAG</button>
+                       <button class="main-cart-btn" onclick="handleAddToCart()">ADD TO SHOPPING BAG</button>
                     </div>
 
                     <div id="authPopup" class="auth-overlay">
@@ -252,9 +278,9 @@
             <h2>Welcome To 𝒜𝐿𝒴𝐸𝑅𝒜</h2>
             <p>Please login or create an account to manage your shopping bag and checkout faster.</p>
             
-            <div class="auth-buttons">
-                <button class="btn-login" onclick="location.href='/login'">LOGIN</button>
-                <button class="btn-signup" onclick="location.href='/signup'">CREATE ACCOUNT</button>
+             <div class="auth-buttons">
+                <button class="btn-login" onclick="location.href='login.html'">LOGIN</button>
+                <button class="btn-signup" onclick="location.href='signup.html'">CREATE ACCOUNT</button>
             </div>
             
             <!-- <button class="btn-guest" onclick="closeAuth()">CONTINUE AS GUEST</button> -->
@@ -269,18 +295,101 @@
                                 <p id="modalDescription"></p>
                             </div>
                         </div>
-                        <div class="spec-item">
-                            <div class="spec-header" onclick="toggleAcc(this)">Size Guide <i class="ph ph-plus"></i></div>
-                            <div class="spec-content">
-                                <table class="size-table">
-                                    <thead><tr><th>MEASURE</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr></thead>
-                                    <tbody>
-                                        <tr><td>CHEST</td><td>19</td><td>20</td><td>21</td><td>23</td><td>25</td></tr>
-                                        <tr><td>LENGTH</td><td>38</td><td>39</td><td>40</td><td>41</td><td>42</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                        
+
+
+<div class="spec-item">
+    <div class="spec-header" onclick="toggleAcc(this)">
+        Detailed Size Guide <i class="ph ph-plus"></i>
+    </div>
+    <div class="spec-content">
+        <div class="size-guide-wrapper">
+            
+            <h4 class="table-heading">Shirt Measurements (Inches)</h4>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>SIZE</th>
+                        <th>XS</th>
+                        <th>S</th>
+                        <th>M</th>
+                        <th>L</th>
+                        <th>XL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CHEST</td>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>21</td>
+                        <td>23</td>
+                        <td>25</td>
+                    </tr>
+                    <tr>
+                        <td>SHOULDER</td>
+                        <td>14</td>
+                        <td>14.5</td>
+                        <td>15</td>
+                        <td>16</td>
+                        <td>17</td>
+                    </tr>
+                    <tr>
+                        <td>SHIRT LENGTH</td>
+                        <td>38</td>
+                        <td>39</td>
+                        <td>40</td>
+                        <td>41</td>
+                        <td>42</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 class="table-heading">Trouser Measurements (Inches)</h4>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>SIZE</th>
+                        <th>XS</th>
+                        <th>S</th>
+                        <th>M</th>
+                        <th>L</th>
+                        <th>XL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>WAIST (RELAXED)</td>
+                        <td>24</td>
+                        <td>26</td>
+                        <td>28</td>
+                        <td>30</td>
+                        <td>32</td>
+                    </tr>
+                    <tr>
+                        <td>HIPS</td>
+                        <td>38</td>
+                        <td>40</td>
+                        <td>42</td>
+                        <td>45</td>
+                        <td>48</td>
+                    </tr>
+                    <tr>
+                        <td>TROUSER LENGTH</td>
+                        <td>36</td>
+                        <td>37</td>
+                        <td>38</td>
+                        <td>39</td>
+                        <td>40</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="size-note">* All measurements are in inches. Slight variations may occur due to fabric nature.</p>
+        </div>
+    </div>
+</div>
+
                     </div>
                 </div>
             </div>

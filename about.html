@@ -21,7 +21,7 @@
             <li><a href="everyday.html" onclick="toggleMenu(false)">EVERYDAY</a></li>
             <li><a href="cord sets.html" onclick="toggleMenu(false)">CORD SETS</a></li>
             <li><a href="kaftan.html" onclick="toggleMenu(false)">KAFTAN</a></li>
-            <li><a href="maxis.html" onclick="toggleMenu(false)">MAXIS</a></li>
+            <li><a href="maxis.html" onclick="toggleMenu(false)">MAXI</a></li>
             <li><a href="new arrival.html" onclick="toggleMenu(false)">NEW ARRIVAL</a></li>
             <li><a href="contact.html" onclick="toggleMenu(false)">CONTACT US</a></li>
         </ul>
@@ -37,11 +37,35 @@
             <div class="nav-center">
                 <h1 class="logo-text">𝒜𝐿𝒴𝐸𝑅𝒜</h1>
             </div>
-            <div class="nav-right">
-                <a href="#" class="nav-icon"><i class="ph ph-magnifying-glass"></i></a>
-                <a href="#" class="nav-icon"><i class="ph ph-user"></i></a>
-                <a href="#" class="nav-icon"><i class="ph ph-shopping-bag"></i></a>
+           <div class="nav-right">
+    <a href="javascript:void(0)" class="nav-icon" onclick="toggleSearch()">
+        <i class="ph ph-magnifying-glass"></i>
+    </a>
+    <a href="account.html" class="nav-icon"><i class="ph ph-user"></i></a>
+    <a href="cart.html" class="nav-icon"><i class="ph ph-shopping-bag"></i></a>
+</div>
+
+<div id="searchDrawer" class="search-sidebar">
+    <div class="drawer-header">
+        <span class="header-title">SEARCH OUR SITE</span>
+        <i class="ph ph-x close-icon" onclick="toggleSearch()"></i>
+    </div>
+
+    <div class="drawer-body">
+        <form id="searchForm" onsubmit="handleSearch(event)">
+            <div class="search-field-container">
+                <input type="text" id="drawerSearchInput" placeholder="Search" autocomplete="off">
+                <i class="ph ph-magnifying-glass field-icon" onclick="triggerSubmit()"></i>
             </div>
+        </form>
+        <!-- <div id="searchResultsArea"></div> -->
+
+<div id="liveSearchResults"></div>
+
+    </div>
+</div>
+
+<div id="searchOverlay" class="drawer-overlay" onclick="toggleSearch()"></div>
         </div>
 
         <nav class="nav-container bottom-row">
@@ -52,7 +76,7 @@
                 <li><a href="everyday.html">EVERYDAY</a></li>
                 <li><a href="cord sets.html">CORD SETS</a></li>
                 <li><a href="kaftan.html">KAFTAN</a></li>
-                <li><a href="maxis.html">MAXIS</a></li>
+                <li><a href="maxis.html">MAXI</a></li>
                 <li><a href="new arrival.html">NEW ARRIVAL</a></li>
                 <li><a href="contact.html">CONTACT US</a></li>
             </ul>

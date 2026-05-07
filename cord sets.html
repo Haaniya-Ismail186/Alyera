@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alyera | Luxury Pret</title>
+    <link rel="stylesheet" href="cord sets style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="close-btn" onclick="toggleMenu(false)">
+            <i class="ph ph-x"></i>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html" onclick="toggleMenu(false)">HOME</a></li>
+            <li><a href="about.html" onclick="toggleMenu(false)">ABOUT US</a></li>
+            <li><a href="traditional.html" onclick="toggleMenu(false)">TRADITIONAL</a></li>
+            <li><a href="everyday.html" onclick="toggleMenu(false)">EVERYDAY</a></li>
+            <li><a href="cord sets.html" onclick="toggleMenu(false)">CORD SETS</a></li>
+            <li><a href="kaftan.html" onclick="toggleMenu(false)">KAFTAN</a></li>
+            <li><a href="maxisl.html" onclick="toggleMenu(false)">MAXI</a></li>
+            <li><a href="new arrival.html" onclick="toggleMenu(false)">NEW ARRIVAL</a></li>
+            <li><a href="contact.html" onclick="toggleMenu(false)">CONTACT US</a></li>
+        </ul>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-container top-row">
+            <div class="nav-left">
+                <button class="menu-trigger" id="menuBtn" onclick="toggleMenu(true)">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+
+            <div class="nav-center">
+                <h1 class="logo-text">𝒜𝐿𝒴𝐸𝑅𝒜</h1>
+            </div>
+
+            
+            <div class="nav-right">
+    <a href="javascript:void(0)" class="nav-icon" onclick="toggleSearch()">
+        <i class="ph ph-magnifying-glass"></i>
+    </a>
+    <a href="account.html" class="nav-icon"><i class="ph ph-user"></i></a>
+    <a href="cart.html" class="nav-icon"><i class="ph ph-shopping-bag"></i></a>
+</div>
+
+<div id="searchDrawer" class="search-drawer">
+    <div class="search-drawer__header">
+        <span class="search-drawer__title">SEARCH OUR SITE</span>
+        <i class="ph ph-x search-drawer__close" onclick="toggleSearch()"></i>
+    </div>
+
+    <div class="search-drawer__body">
+        <form id="searchForm" class="search-form" onsubmit="handleSearch(event)">
+            <div class="search-form__group">
+                <input type="text" id="drawerSearchInput" class="search-form__input" placeholder="Search" autocomplete="off" oninput="executeSearch()">
+                <i class="ph ph-magnifying-glass search-form__icon" onclick="triggerSubmit()"></i>
+            </div>
+        </form>
+        
+        <div id="liveSearchResults" class="search-results"></div>
+    </div>
+</div>
+
+<div id="searchOverlay" class="search-overlay" onclick="toggleSearch()"></div>
+
+
+
+    </div>
+</div>
+
+<div id="searchOverlay" class="drawer-overlay" onclick="toggleSearch()"></div>
+
+
+        </div>
+
+        <nav class="nav-container bottom-row">
+            <ul class="desktop-menu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT US</a></li>
+                <li><a href="traditional.html">TRADITIONAL</a></li>
+                <li><a href="everyday.html">EVERYDAY</a></li>
+                 <li><a href="cord sets.html">CORD SETS</a></li>
+                <li><a href="kaftan.html">KAFTAN</a></li>
+                <li><a href="maxis.html">MAXI</a></li>
+                <li><a href="new arrival.html">NEW ARRIVAL</a></li>
+                <li><a href="contact.html">CONTACT US</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+<header class="collection-header">
+    <!-- <span class="header-tag">ESTABLISHED 2026</span> -->
+    <h1 class="header-title">𝒞𝒪𝑅𝒟  𝒮𝐸𝒯𝒮  𝒞𝒪𝐿𝐿𝐸𝒞𝒯𝐼𝒪𝒩</h1>
+    <!-- <div class="header-line"></div> -->
+    <p class="header-desc">Effortless coordination, refined for the modern silhouette.</p>
+</header>
+
+
+
+<main class="content-wrapper">
+    <div class="product-grid">
+        
+        <div class="product-card" onclick="openProduct('SAYA Printed Khaddar', 'PKR 8,500', 
+            ['https://i.pinimg.com/736x/40/a1/f5/40a1f5c63c89fa3c963358b14216aead.jpg',  ], 
+            'U26-26169-E05B', 'Electric Blue', 'Cambric','This Electric Blue ensemble features intricate digital printing on premium cambric fabric, perfect for semi-formal gatherings with a modern silhouette.' )">
+
+<div class="spec-content">
+
+                                <p>A sophisticated ensemble crafted from premium materials. Features an intricate design that blends traditional aesthetics with a modern silhouette.</p>
+
+                            </div>
+
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/40/a1/f5/40a1f5c63c89fa3c963358b14216aead.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>SAYA Printed Khaddar</h3>
+                <p>PKR 8,500</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Basic Textured Pull-over', 'PKR 2,800', 
+            ['https://i1-e.pinimg.com/736x/c2/9c/f0/c29cf0ed265954ae0e605dbd692461ea.jpg',], 
+            'SP-12488 (P14-26119-E02A 3Pcs)', 'Black', 'Cambric', 'A minimalist sand beige pull-over made from breathable textured cotton. Ideal for everyday comfort and a clean, sophisticated aesthetic.')">
+            <div class="img-container">
+                <img src="https://i1-e.pinimg.com/736x/c2/9c/f0/c29cf0ed265954ae0e605dbd692461ea.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Basic Textured Pull-over</h3>
+                <p>PKR 2,800</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Heritage Embroidered Set', 'PKR 12,500', 
+            [ 'https://i1-e.pinimg.com/1200x/38/c7/bb/38c7bb53ee7ac9a0755f87e0fe4fca2a.jpg'], 
+            'HE-4410', 'Classic Maroon', 'Premium Lawn', 'A rich maroon 3-piece heritage set featuring delicate embroidery on the neckline and sleeves, designed for a timeless traditional look.')">
+            <div class="img-container">
+                <img src="https://i1-e.pinimg.com/1200x/38/c7/bb/38c7bb53ee7ac9a0755f87e0fe4fca2a.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Heritage Embroidered Set</h3>
+                <p>PKR 12,500</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Silk Bloom Ensemble', 'PKR 15,900', 
+            [
+                'https://i1-e.pinimg.com/736x/dc/b5/87/dcb5872c32b78caae55364cc011ca87f.jpg',
+            ], 
+            'SB-7721', 'Lime Yellow', 'Raw Silk', 'Experience pure luxury with this lime yellow ensemble crafted from raw silk, featuring soft floral motifs and hand-finished details.')">
+            <div class="img-container">
+                <img src="https://i1-e.pinimg.com/736x/dc/b5/87/dcb5872c32b78caae55364cc011ca87f.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Silk Bloom Ensemble</h3>
+                <p>PKR 15,900</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Midnight Velvet Co-ord', 'PKR 18,000', 
+            [
+               'https://i1-e.pinimg.com/736x/e6/be/8c/e6be8c1c68c49487541bd8976c2df678.jpg', 
+            ], 
+            'MV-0091', 'Yellow', 'Micro Velvet', 'Stay warm and stylish with this midnight blue micro velvet co-ord set, perfect for winter evening events and formal dinners.')">
+            <div class="img-container">
+                <img src="https://i1-e.pinimg.com/736x/e6/be/8c/e6be8c1c68c49487541bd8976c2df678.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Midnight Velvet Co-ord</h3>
+                <p>PKR 18,000</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Oatmeal Knit Dress', 'PKR 4,500', 
+            [
+              'https://i.pinimg.com/736x/74/45/a7/7445a79c4d5555e9dad50ebdcc0482e1.jpg', 
+            ], 
+            'OK-3322', 'Green', 'Soft Wool', 'A cozy oatmeal-colored knit dress made from premium soft wool blend, offering both warmth and a chic minimalist style.')">
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/74/45/a7/7445a79c4d5555e9dad50ebdcc0482e1.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Oatmeal Knit Dress</h3>
+                <p>PKR 4,500</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Ivory Lace Kurta', 'PKR 7,200', 
+            [
+                'https://i.pinimg.com/736x/cc/c2/45/ccc2459170b084dddaaa9e33784b7380.jpg'
+            ], 
+            'IL-1105', 'Green', 'Cotton Karandi', 'An elegant ivory kurta with delicate lace detailing and pearl buttons on a breathable premium cotton karandi base.')">
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/cc/c2/45/ccc2459170b084dddaaa9e33784b7380.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Ivory Lace Kurta</h3>
+                <p>PKR 7,200</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openProduct('Teal Breeze Linen', 'PKR 9,800', 
+            [
+                'https://i.pinimg.com/736x/4e/39/c5/4e39c51286440ab9993924140bfb03d6.jpg',
+            ], 
+            'TB-6670', 'Yellow', 'Premium Linen', 'This dusty teal ensemble is crafted from high-quality linen, featuring artistic prints and a flowy, comfortable silhouette.')">
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/4e/39/c5/4e39c51286440ab9993924140bfb03d6.jpg" alt="Product Image">
+                <div class="quick-view">QUICK VIEW</div>
+            </div>
+            <div class="product-info">
+                <h3>Teal Breeze Linen</h3>
+                <p>PKR 9,800</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-body">
+            <i class="ph ph-x close-modal" onclick="closeModal()"></i>
+            <div class="modal-flex">
+                <div class="modal-gallery">
+                    <div class="main-img-box"><img src="" id="mainDetailImg"></div>
+                    <div id="thumbGrid" class="thumb-strip"></div>
+                </div>
+
+                <div class="modal-details">
+                    <div class="detail-header">
+                        <span class="category-tag">ALYERA PREMIUM COLLECTION</span>
+                        <h2 id="modalTitle"></h2>
+                        <h3 class="price-text" id="modalPrice"></h3>
+                    </div>
+
+                    <div class="quick-desc">
+                        <p><strong>Article:</strong> <span id="designCode"></span></p>
+                        <p><strong>Color:</strong> <span id="colorName"></span></p>
+                        <p><strong>Fabric:</strong> <span id="fabricType"></span></p>
+                    </div>
+
+                    <div class="size-section">
+                        <p class="section-label">SELECT SIZE</p>
+                        <div class="size-options">
+                            <span onclick="selectSize(this)">XS</span>
+                            <span onclick="selectSize(this)" class="active">S</span>
+                            <span onclick="selectSize(this)">M</span>
+                            <span onclick="selectSize(this)">L</span>
+                            <span onclick="selectSize(this)">XL</span>
+                        </div>
+                    </div>
+
+                    <div class="purchase-controls">
+                        <div class="quantity-selector">
+                            <button onclick="changeQty(-1)"><i class="ph ph-minus"></i></button>
+                            <input type="number" id="prodQty" value="1" readonly>
+                            <button onclick="changeQty(1)"><i class="ph ph-plus"></i></button>
+                        </div>
+                        <button class="main-cart-btn" onclick="handleAddToCart()">ADD TO SHOPPING BAG</button>
+                    </div>
+
+                    <div id="authPopup" class="auth-overlay">
+    <div class="auth-card">
+        <button class="close-auth" onclick="closeAuth()"><i class="ph ph-x"></i></button>
+        
+        <div class="auth-content">
+            <!-- <i class="ph ph-user-circle-plus auth-icon"></i> -->
+            <h2>Welcome To 𝒜𝐿𝒴𝐸𝑅𝒜</h2>
+            <p>Please login or create an account to manage your shopping bag and checkout faster.</p>
+            
+             <div class="auth-buttons">
+                <button class="btn-login" onclick="location.href='login.html'">LOGIN</button>
+                <button class="btn-signup" onclick="location.href='signup.html'">CREATE ACCOUNT</button>
+            </div>
+            
+            <!-- <button class="btn-guest" onclick="closeAuth()">CONTINUE AS GUEST</button> -->
+        </div>
+    </div>
+</div>
+
+                    <div class="product-specs">
+                        <div class="spec-item active">
+                            <div class="spec-header" onclick="toggleAcc(this)">Description <i class="ph ph-minus"></i></div>
+                            <div class="spec-content">
+                                <p id="modalDescription"></p>
+                            </div>
+                        </div>
+                        
+
+
+<div class="spec-item">
+    <div class="spec-header" onclick="toggleAcc(this)">
+        Detailed Size Guide <i class="ph ph-plus"></i>
+    </div>
+    <div class="spec-content">
+        <div class="size-guide-wrapper">
+            
+            <h4 class="table-heading">Shirt Measurements (Inches)</h4>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>SIZE</th>
+                        <th>XS</th>
+                        <th>S</th>
+                        <th>M</th>
+                        <th>L</th>
+                        <th>XL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CHEST</td>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>21</td>
+                        <td>23</td>
+                        <td>25</td>
+                    </tr>
+                    <tr>
+                        <td>SHOULDER</td>
+                        <td>14</td>
+                        <td>14.5</td>
+                        <td>15</td>
+                        <td>16</td>
+                        <td>17</td>
+                    </tr>
+                    <tr>
+                        <td>SHIRT LENGTH</td>
+                        <td>38</td>
+                        <td>39</td>
+                        <td>40</td>
+                        <td>41</td>
+                        <td>42</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 class="table-heading">Trouser Measurements (Inches)</h4>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>SIZE</th>
+                        <th>XS</th>
+                        <th>S</th>
+                        <th>M</th>
+                        <th>L</th>
+                        <th>XL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>WAIST (RELAXED)</td>
+                        <td>24</td>
+                        <td>26</td>
+                        <td>28</td>
+                        <td>30</td>
+                        <td>32</td>
+                    </tr>
+                    <tr>
+                        <td>HIPS</td>
+                        <td>38</td>
+                        <td>40</td>
+                        <td>42</td>
+                        <td>45</td>
+                        <td>48</td>
+                    </tr>
+                    <tr>
+                        <td>TROUSER LENGTH</td>
+                        <td>36</td>
+                        <td>37</td>
+                        <td>38</td>
+                        <td>39</td>
+                        <td>40</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="size-note">* All measurements are in inches. Slight variations may occur due to fabric nature.</p>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+
+
+
+
+
+
+
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column brand-col">
+            <h2 class="footer-logo">𝒜𝐿𝒴𝐸𝑅𝒜</h2>
+            <p>Redefining luxury with timeless elegance and modern craftsmanship.</p>
+            <div class="social-links">
+                <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                <a href="#"><i class="ph ph-pinterest-logo"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>SHOP</h3>
+            <ul>
+                <li><a href="#">Traditional</a></li>
+                <li><a href="#">EveryDay</a></li>
+                <li><a href="#">Cords Sets</a></li>
+                <li><a href="#">New Arrival</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>SUPPORT</h3>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Returns & Exchanges</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column newsletter">
+            <h3>STAY UPDATED</h3>
+            <p>Subscribe to get special offers and first look at new collections.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address">
+                <button type="submit">JOIN</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 ΛLYERΛ LUXURY. ALL RIGHTS RESERVED.</p>
+    </div>
+</footer>
+
+
+
+    <script src="cord sets script.js"></script>
+</body>
+</html>

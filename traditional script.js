@@ -1,84 +1,61 @@
 /**
- * Sidebar Toggle Function
- * Isse menu slider open aur close hoga
+ * SAYA - TRADITIONAL PAGE MASTER SCRIPT
+ * Sidebar, Search, Modal, and Anti-Card Logic
  */
-function toggleMenu(isOpen) {
-    const sidebar = document.getElementById('mobileSidebar');
+
+// --- 1. GLOBAL ELEMENTS ---
+const productModal = document.getElementById('productModal');
+const authPopup = document.getElementById('authPopup');
+
+// --- 2. THE FIX: ADD TO CART FUNCTION (REPLACING openAuth) ---
+function handleAddToCart() {
+    // LocalStorage se session check karein
+    const session = localStorage.getItem('userSession');
     
-    if (sidebar) {
-        if (isOpen) {
-            // Sidebar ko "active" class dena (Left: 0 ho jayega)
-            sidebar.classList.add('active');
-            // Background scroll disable karna premium feel ke liye
-            document.body.style.overflow = 'hidden'; 
-        } else {
-            // Sidebar se "active" class hatana (Left: -100% ho jayega)
-            sidebar.classList.remove('active');
-            // Scroll wapas enable karna
+    console.log("Checking Session...", session);
+
+    if (session && session !== "null" && session !== "") {
+        // AGAR LOGIN HAI:
+        console.log("User is logged in. Bypassing Card.");
+        
+        // 1. Alert show karein
+        alert("✨ Added to your SAYA bag!");
+        
+        // 2. Card ko force-close karein (agar khula ho)
+        if (authPopup) {
+            authPopup.style.display = 'none';
+            authPopup.classList.remove('show-popup');
+        }
+        document.body.style.overflow = 'auto';
+    } 
+    else {
+        // AGAR LOGIN NAHI HAI:
+        console.log("User not found. Opening Login Card...");
+        openAuth(); 
+    }
+}
+
+// --- 3. AUTH POPUP CONTROLS ---
+function openAuth() {
+    if (authPopup) {
+        authPopup.style.display = 'flex'; 
+        authPopup.classList.add('show-popup');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeAuth() {
+    if (authPopup) {
+        authPopup.classList.remove('show-popup');
+        authPopup.style.display = 'none';
+        if (!productModal || productModal.style.display !== 'block') {
             document.body.style.overflow = 'auto';
         }
     }
 }
 
-/**
- * Navbar Scroll Effect
- * Jab user 50px se niche scroll karega toh navbar thoda compact ho jayega
- */
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.padding = "5px 0";
-        navbar.style.boxShadow = "0 2px 15px rgba(0,0,0,0.08)";
-    } else {
-        navbar.style.padding = "0";
-        navbar.style.boxShadow = "none";
-    }
-});
-
-/**
- * Click Outside to Close
- * Agar user sidebar ke bahar click kare toh sidebar khud band ho jaye
- */
-document.addEventListener('click', (event) => {
-    const sidebar = document.getElementById('mobileSidebar');
-    const menuBtn = document.getElementById('menuBtn');
-
-    // Check agar click sidebar ke bahar aur menu button ke bahar hua hai
-    if (sidebar.classList.contains('active')) {
-        if (!sidebar.contains(event.target) && !menuBtn.contains(event.target)) {
-            toggleMenu(false);
-        }
-    }
-});
-
-/**
- * Esc Key to Close
- * Keyboard se 'Escape' dabane par bhi menu band ho jayega
- */
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        toggleMenu(false);
-    }
-});
-
-
-
-
-
-
-
-
-/**
- * ALYERA - UNIFIED LOGIC CONTROL
- * (Product Modal, Toggles, Quantity, and Auth Card)
- */
-
-const productModal = document.getElementById('productModal');
-const authPopup = document.getElementById('authPopup');
-
-// --- 1. PRODUCT MODAL OPEN ---
+// --- 4. PRODUCT MODAL LOGIC ---
 function openProduct(title, price, imgList, code, color, fabric, description) {
-    // Details update karna
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalPrice').innerText = price;
     document.getElementById('designCode').innerText = code;
@@ -88,7 +65,6 @@ function openProduct(title, price, imgList, code, color, fabric, description) {
     const descP = document.getElementById('modalDescription');
     if (descP) descP.innerText = description;
 
-    // Reset Gallery
     const mainImg = document.getElementById('mainDetailImg');
     if (mainImg) mainImg.src = imgList[0];
 
@@ -108,53 +84,54 @@ function openProduct(title, price, imgList, code, color, fabric, description) {
         });
     }
 
-    // Modal Display
     productModal.style.display = 'block';
     document.body.style.overflow = 'hidden';
-
-    // Quantity reset jab naya product khule
     resetQty();
-    
-    // Toggles initialize karna
     setupToggles();
 }
 
-// --- 2. ACCORDION / TOGGLE LOGIC ---
-function setupToggles() {
-    const headers = document.querySelectorAll('.spec-header');
-    headers.forEach(header => {
-        header.onclick = function() {
-            const item = this.parentElement;
-            const isActive = item.classList.contains('active');
-
-            // Sab band karein
-            document.querySelectorAll('.spec-item').forEach(el => {
-                el.classList.remove('active');
-                const icon = el.querySelector('i');
-                if (icon) icon.className = 'ph ph-plus';
-            });
-
-            // Current kholien agar pehle band tha
-            if (!isActive) {
-                item.classList.add('active');
-                const icon = this.querySelector('i');
-                if (icon) icon.className = 'ph ph-minus';
-            }
-        };
-    });
+function closeModal() {
+    if (productModal) productModal.style.display = 'none';
+    document.body.style.overflow = 'auto';
 }
 
-// --- 3. QUANTITY LOGIC ---
+// --- 5. SIDEBAR & SEARCH LOGIC ---
+function toggleMenu(isOpen) {
+    const sidebar = document.getElementById('mobileSidebar');
+    if (sidebar) {
+        sidebar.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+    }
+}
+
+function toggleSearch() {
+    const drawer = document.getElementById('searchDrawer');
+    if (drawer) {
+        drawer.classList.toggle('open');
+        document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : 'auto';
+    }
+}
+
+function executeSearch() {
+    const query = document.getElementById('drawerSearchInput').value.toLowerCase().trim();
+    const routes = {
+        "home": "index.html",
+        "traditional": "traditional.html",
+        "everyday": "everyday.html",
+        "coords": "cord sets.html",
+        "kaftan": "kaftan.html",
+        "maxi": "maxis.html",
+        "new": "new arrival.html"
+    };
+    if (routes[query]) window.location.href = routes[query];
+}
+
+// --- 6. UTILS (Quantity, Toggles, Clicks) ---
 function changeQty(val) {
     const qtyInput = document.getElementById('prodQty');
     if (!qtyInput) return;
-
-    let currentQty = parseInt(qtyInput.value) || 1;
-    let newQty = currentQty + val;
-
-    if (newQty >= 1) {
-        qtyInput.value = newQty;
-    }
+    let newQty = (parseInt(qtyInput.value) || 1) + val;
+    if (newQty >= 1) qtyInput.value = newQty;
 }
 
 function resetQty() {
@@ -162,46 +139,76 @@ function resetQty() {
     if (qtyInput) qtyInput.value = 1;
 }
 
-// --- 4. AUTH POPUP LOGIC (ADD TO CART) ---
-function openAuth() {
-    if (authPopup) {
-        // Overlay show karna (CSS class 'show-popup' use ho rahi hai)
-        authPopup.style.display = 'flex'; 
-        authPopup.classList.add('show-popup');
-        document.body.style.overflow = 'hidden';
-    }
+function setupToggles() {
+    document.querySelectorAll('.spec-header').forEach(header => {
+        header.onclick = function() {
+            const item = this.parentElement;
+            item.classList.toggle('active');
+        };
+    });
 }
 
-function closeAuth() {
-    if (authPopup) {
-        authPopup.classList.remove('show-popup');
-        authPopup.style.display = 'none';
-        // Agar product modal bhi band hai tabhi scroll enable karein
-        if (productModal.style.display !== 'block') {
-            document.body.style.overflow = 'auto';
-        }
-    }
-}
+window.onclick = function(e) {
+    if (e.target === productModal) closeModal();
+    if (e.target === authPopup) closeAuth();
+};
 
-// --- 5. MODAL CLOSE ---
-function closeModal() {
-    if (productModal) productModal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
-
-// --- 6. GLOBAL CONTROLS (Outside Click) ---
-window.addEventListener('click', (e) => {
-    // Agar modal ya auth ke bahar click ho
-    if (e.target === productModal) {
-        closeModal();
-    }
-    if (e.target === authPopup) {
-        closeAuth();
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('drawerSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') executeSearch();
+        });
     }
 });
 
-// Size Selection
-function selectSize(btn) {
-    document.querySelectorAll('.size-options span').forEach(s => s.classList.remove('active'));
-    btn.classList.add('active');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// --- GLOBAL ADD TO CART FUNCTION ---
+function addToCart(id, name, price, image) {
+    // 1. Pehle se maujood cart uthayein (Key: cartItems)
+    let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+    // 2. Check karein kya item pehle se hai?
+    const existingItem = cart.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            id: id,
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1,
+            size: "M", // Default values
+            color: "Brown"
+        });
+    }
+
+    // 3. Save to LocalStorage
+    localStorage.setItem('cartItems', JSON.stringify(cart));
+
+    // 4. Feedback Alert
+    alert("✨ " + name + " added to your ALYERA cart!");
+    
+    // Navbar count update karne ke liye (agar function hai)
+    if(typeof updateCartCount === "function") updateCartCount(cart.length);
 }

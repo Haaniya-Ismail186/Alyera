@@ -614,3 +614,144 @@ body {
         justify-content: center;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Sidebar Main Container --- */
+.search-sidebar {
+    position: fixed;
+    top: 0; 
+    right: -100%; /* Default hidden (Using % is better for responsiveness) */
+    width: 400px; 
+    height: 100vh;
+    background: #ffffff; 
+    z-index: 10001;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex; 
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+}
+
+.search-sidebar.open { 
+    right: 0 !important; 
+}
+
+/* Background Overlay */
+.drawer-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); 
+    z-index: 10000;
+    display: none;
+    backdrop-filter: blur(2px); /* Modern touch */
+}
+
+/* Header Styling */
+.drawer-header { 
+    padding: 30px 25px 15px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.header-title { 
+    font-size: 15px; 
+    letter-spacing: 1.2px; 
+    font-weight: 500; 
+    color: #1a1a1a; 
+}
+
+.close-icon { 
+    font-size: 22px; 
+    cursor: pointer; 
+    color: #333; 
+    transition: 0.3s;
+}
+
+.close-icon:hover { transform: rotate(90deg); }
+
+/* Body Styling */
+.drawer-body { 
+    padding: 10px 30px; 
+    overflow-y: auto; /* Agar results zyada hon to scroll ho sake */
+}
+
+.search-field-container { 
+    position: relative; 
+}
+
+.search-field-container input {
+    width: 100%; 
+    padding: 13px 45px 13px 20px;
+    border: 1px solid #e5e5e5; 
+    border-radius: 30px; 
+    outline: none; 
+    font-size: 14px; 
+    color: #444;
+    transition: border-color 0.3s;
+}
+
+.search-field-container input:focus {
+    border-color: #000;
+}
+
+.field-icon { 
+    position: absolute; 
+    right: 20px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #888; 
+    font-size: 18px; 
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================== */
+
+/* Tablet aur Chote Laptops (Max 768px) */
+@media screen and (max-width: 768px) {
+    .search-sidebar {
+        width: 350px; /* Thoda chota sidebar */
+    }
+}
+
+/* Mobile Phones (Max 480px) */
+@media screen and (max-width: 480px) {
+    .search-sidebar {
+        width: 100%; /* Full screen width for mobile */
+        right: -100%; /* Ensure it slides from off-screen */
+    }
+
+    .drawer-header {
+        padding: 20px 20px 10px 20px; /* Kam padding mobile par */
+    }
+
+    .header-title {
+        font-size: 13px; /* Smaller text for mobile */
+    }
+
+    .drawer-body {
+        padding: 10px 20px; /* Balanced padding for inputs */
+    }
+    
+    .search-field-container input {
+        padding: 11px 40px 11px 18px; /* Slightly smaller input */
+        font-size: 13px;
+    }
+}
